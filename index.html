@@ -214,7 +214,7 @@ var WS={
 for(var wu in WS)W[wu]=WS[wu].split("|").map(function(s){var i=s.indexOf(":");return[s.slice(0,i),"",s.slice(i+1),""]});
 function pos(w){return w[1]?" <small>("+w[1]+")</small>":""}
 /* ====== ELEVENLABS OVOZI: kalitni shu yerga qo‘ying (pastdagi tushuntirishga qarang) ====== */
-var ELEVEN_KEY="",ELEVEN_VOICE="cfWx14ZbaEUT4BjIA5tH",ELEVEN_MODEL="eleven_flash_v2_5";
+var ELEVEN_KEY="sk_4bc92570ffa14cbdda03a4f42a8b770508f78fe792e0c35a",ELEVEN_VOICE="cfWx14ZbaEUT4BjIA5tH",ELEVEN_MODEL="eleven_flash_v2_5";
 /* ======================================================================================= */
 var AUD=null,MEM={};
 function sayBrowser(w){try{var s=window.speechSynthesis;if(!s)return;var u=new SpeechSynthesisUtterance(w);u.lang="en-US";u.rate=0.85;var v=s.getVoices().filter(function(x){return /^en[-_](US|GB)/i.test(x.lang)}),l=v.filter(function(x){return x.localService}),q=l.length?l:v;if(q.length)u.voice=q[0];if(s.speaking||s.pending)s.cancel();s.speak(u)}catch(e){}}
