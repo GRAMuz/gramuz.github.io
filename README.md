@@ -1,4 +1,4 @@
-![Image Alt]()
+![Image Alt](https://github.com/GRAMuz/gramuz.github.io/blob/9548c3cc96d4886e7ac272c304ef02fca988979a/logo.svg)
  GRAMUZ — Grammatika
 
 GRAMUZ — ingliz tilini oson, tushunarli va samarali o‘rganish uchun yaratilgan ta'lim platformasi.
