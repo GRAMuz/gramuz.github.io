@@ -76,6 +76,8 @@ div.f2{display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed var(--bd);fo
 .lh{padding:0 12px;color:var(--mu);font-size:12px;font-weight:700;text-align:center}.lh span:nth-child(2){text-align:left}
 .row .nm{min-width:0}.row .nm b{display:block;flex:none}.row .nm small{display:block}
 .num{text-align:center;font-weight:700}.num.bad{color:var(--no)}.num.sc{color:var(--ac);font-size:17px;font-weight:800}
+.tl{color:var(--ac2)}.gt{color:var(--mu);font-size:12px;font-style:normal}
+.wd{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--bd)}.wd:last-child{border:0}.em{font-size:26px;width:36px;text-align:center}.wd div{min-width:0}.wd small{color:var(--mu)}.wd .uz{margin-left:auto;text-align:right;color:var(--ac2);font-weight:700;font-size:14px}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -86,83 +88,98 @@ var LOGO='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><l
 var T=[
 {n:"Present Simple",u:"Hozirgi oddiy zamon",m:3,
 c:[["Hozirgi zamondagi odatlarimiz va takroriy ishlarimiz","I get up at seven every day.","Men har kuni soat yettida turaman."],["Tabiat hodisalari va faktlar","The sun rises in the east.","Quyosh sharqdan chiqadi."],["Jadvallar","The train leaves at nine o’clock.","Poyezd soat to‘qqizda jo‘naydi."]],
-f:["S + V1 (he/she/it → s/es)","S + do/does + not + V1 (don’t / doesn’t)","Do/Does + S + V1 ?  (do: I, you, we, they · does: he, she, it)"],
+f:["S + V1 (he/she/it → s/es)","S + do/does + not + V1 (do not = don’t · does not = doesn’t)","Do/Does + S + V1 ?  (do: I, you, we, they · does: he, she, it)"],
 x:["She goes to school every day.","He doesn’t drink tea.","Do you play football?"],
 s:[["usually","odatda"],["sometimes","ba’zan"],["often","tez-tez"],["always","har doim"],["never","hech qachon"],["every + time","har (kun/hafta…)"],["at + time","soat … da"]],
 e:[[0,"My father ___ in a bank.","works",["works","work","is working"]],[1,"She ___ not like coffee.","does",["do","does","is"]],[2,"___ they watch TV every evening?","Do",["Do","Does","Are"]]]},
 {n:"Present Continuous",u:"Hozirgi davomiy zamon",m:3,
-c:[["Hozir davom etayotgan ish-harakat","She is reading a book now.","U hozir kitob o‘qiyapti."],["Shu kunlarda boshlanayotgan ish-harakat","I am learning English these days.","Men shu kunlarda ingliz tilini o‘rganyapman."],["Sifat o‘zgarishi: S + am/is/are + being/becoming/getting + sifat","It is getting colder.","Havo sovib bormoqda."]],
+c:[["Hozir davom etayotgan ish-harakat (now — hozir)","She is reading a book now.","U hozir kitob o‘qiyapti."],["Shu kunlarda boshlanayotgan ish-harakat (these days — shu kunlarda)","I am learning English these days.","Men shu kunlarda ingliz tilini o‘rganyapman."],["Sifat o‘zgarishi: S + am/is/are + being / becoming / getting + sifat","It is getting colder.","Havo sovib bormoqda."]],
 f:["S + am/is/are + Ving","S + am/is/are + not + Ving","Am/Is/Are + S + Ving ?"],
 x:["They are playing football now.","I am not sleeping at the moment.","Is he writing a letter?"],
-s:[["now","hozir"],["at the moment","hozirda"],["at present","hozirgi paytda"],["day by day","kundan kunga"],["these days","shu kunlarda"],["Look","qara!"],["Listen","eshit!"],["Be quiet","jim bo‘l"],["Be careful","ehtiyot bo‘l"],["Hurry up","shoshil"],["Shut up","jim bo‘l"]],
+s:[["now","hozir"],["at the moment","hozir"],["at present","hozir"],["day by day","kundan kunga"],["these days","shu kunlarda"],["Look","qaramoq"],["Listen","eshitmoq"],["be quiet","jim bo‘lmoq"],["be careful","ehtiyot bo‘lmoq"],["hurry up","shoshilmoq"],["shut up","jim bo‘lmoq"]],
 e:[[0,"Look! The baby ___ now.","is sleeping",["sleeps","is sleeping","slept"]],[1,"I ___ not working at the moment.","am",["am","is","are"]],[2,"___ she cooking dinner now?","Is",["Is","Are","Does"]]]},
+{n:"Present Simple va Present Continuous farqi",u:"Hozirgi oddiy va davomiy zamon farqi",m:4,p:1,nf:1,nsq:1,
+c:[["Hozirgi oddiy zamon (Present Simple) — hozirgi zamondagi odatiy ishlar: S + V1 (s/es)","She plays tennis every Sunday.","U har yakshanba tennis o‘ynaydi."],["Hozirgi davomiy zamon (Present Continuous) — hozir davom qilayotgan ish-harakat: S + am/is/are + Ving","She is playing tennis now.","U hozir tennis o‘ynayapti."]],
+f:["S + V1 (s/es)","S + am/is/are + Ving","S + do/does + not + V1","S + am/is/are + not + Ving","Do/Does + S + V1 ?","Am/Is/Are + S + Ving ?"],
+k:[0,0,1,1,2,2],a:["Present Simple","Present Continuous","Present Simple","Present Continuous","Present Simple","Present Continuous"],
+x:["He plays tennis every Sunday.","He is playing tennis now.","She doesn’t drink coffee in the evening.","She isn’t drinking coffee now.","Do you read books every day?","Are you reading a book now?"],
+s:[["usually","odatda","Simple"],["sometimes","ba’zan","Simple"],["often","tez-tez","Simple"],["always","har doim","Simple"],["never","hech qachon","Simple"],["every + time","har …","Simple"],["now","hozir","Continuous"],["at the moment","hozir","Continuous"],["at present","hozir","Continuous"],["day by day","kundan kunga","Continuous"],["these days","shu kunlarda","Continuous"],["Look","qaramoq","Continuous"],["Listen","eshitmoq","Continuous"],["be quiet","jim bo‘lmoq","Continuous"],["be careful","ehtiyot bo‘lmoq","Continuous"],["hurry up","shoshilmoq","Continuous"],["shut up","jim bo‘lmoq","Continuous"]],
+e:[[0,"My mother ___ tea every morning.","drinks",["drinks","is drinking","drink"]],[1,"They are not ___ TV at the moment.","watching",["watching","watch","watches"]],[2,"___ he playing football now?","Is",["Is","Does","Do"]]]},
 {n:"Past Simple",u:"O‘tgan oddiy zamon",m:3,
-c:[["O‘tgan zamonda bo‘lgan ish","I visited my aunt yesterday.","Men kecha xolamnikiga bordim."],["O‘tgan zamonda ketma-ket bo‘lgan ishlar","He woke up, washed his face and had breakfast.","U uyg‘ondi, yuzini yuvdi va nonushta qildi."],["O‘tgan zamondagi odat, lekin hozir qilmaydi: S + used to + V1","I used to play chess.","Men shaxmat o‘ynardim (hozir o‘ynamayman)."]],
-f:["S + V2 (d/ed)","S + did + not + V1 (didn’t)","Did + S + V1 ?"],
+c:[["O‘tgan zamonda bo‘lgan ish","I visited my aunt yesterday.","Men kecha xolamnikiga bordim."],["O‘tgan zamonda ketma-ket bo‘lgan ishlar","He woke up, washed his face and had breakfast.","U uyg‘ondi, yuzini yuvdi va nonushta qildi."],["O‘tgan zamondagi odat, lekin hozir qilmaydi: S + used to + V1 (used to — qilar edi)","I used to play chess.","Men shaxmat o‘ynardim (hozir o‘ynamayman)."]],
+f:["S + V2 (d/ed)","S + did + not + V1 (did not = didn’t)","Did + S + V1 ?"],
 x:["She bought a new phone yesterday.","He didn’t come to the party.","Did you call him last night?"],
-s:[["yesterday","kecha"],["ago","oldin"],["last + time","o‘tgan (hafta/oy…)"],["used to","qilar edi"]],
+s:[["yesterday","kecha"],["ago","oldin"],["last + time","o‘tgan …"],["used to","qilar edi"]],
 e:[[0,"I ___ him yesterday.","saw",["see","saw","seen"]],[1,"She did not ___ the film.","like",["liked","like","likes"]],[2,"___ they visit you last week?","Did",["Did","Do","Were"]]]},
-{n:"Be going to",u:"Mo‘ljallamoq (reja)",m:3,
-c:[["Oldindan rejalashtirilgan ish (reja, mo‘ljal)","I am going to visit my grandmother.","Men buvimnikiga bormoqchiman."],["Hozirgi belgilarga asoslangan bashorat","Look at the clouds! It is going to rain.","Bulutlarga qara! Yomg‘ir yog‘adi."]],
+{n:"Going to",u:"-moqchi (rejalashtirilgan ish)",m:3,
+c:[["Oldindan rejalashtirilgan ishlar (going to = -moqchi)","I am going to visit my grandmother.","Men buvimnikiga bormoqchiman."]],
 f:["S + am/is/are + going to + V1","S + am/is/are + not + going to + V1","Am/Is/Are + S + going to + V1 ?"],
-x:["I am going to study tonight.","She isn’t going to travel.","Are they going to win?"],
-s:[["tonight","bugun kechqurun"],["next week","kelasi hafta"],["soon","tez orada"],["tomorrow","ertaga"]],
-e:[[0,"I am going ___ visit him.","to",["to","for","at"]],[1,"She is not going ___ travel.","to",["to","for","at"]],[2,"___ they going to win?","Are",["Are","Is","Do"]]]},
+x:["I am going to visit my grandmother.","She isn’t going to buy a car.","Are they going to play football?"],
+s:[],
+e:[[0,"I am going ___ visit my aunt.","to",["to","for","at"]],[1,"She is not going ___ buy a car.","to",["to","for","at"]],[2,"___ they going to play football?","Are",["Are","Is","Do"]]]},
 {n:"Future Simple",u:"Kelasi oddiy zamon",m:4,
-c:[["Kelajakda rejasiz (shu zahoti qaror qilingan) boshlanadigan ish. (I, we → shall; he, she, it, you, they → will)","I will call you tomorrow.","Men senga ertaga qo‘ng‘iroq qilaman."],["Fikr va taxmin: believe, think, expect, be sure, probably, perhaps + will","I think it will rain tomorrow.","Menimcha ertaga yomg‘ir yog‘adi."]],
-f:["S + will/shall + V1","S + will/shall + not + V1 (will not = won’t)","Will/Shall + S + V1 ?"],
+c:[["Kelajakda rejasiz boshlanadigan ishlar","I will call you tomorrow.","Men senga ertaga qo‘ng‘iroq qilaman."],["Shunday gaplar bor, ularda keyin Future Simple ishlatiladi: believe — ishonmoq, think — o‘ylamoq, expect — umid qilmoq, to be sure — ishonch hosil qilmoq, probably — balki, perhaps — ehtimol","I think it will rain tomorrow.","Menimcha ertaga yomg‘ir yog‘adi."]],
+f:["S + will/shall + V1  (I, we → shall · he, she, it, you, they → will · will = ’ll)","S + will/shall + not + V1  (will not = won’t)","Will/Shall + S + V1 ?"],
 x:["She will help you.","I won’t be late.","Will they come tomorrow?"],
 s:[["tomorrow","ertaga"],["next + time","kelasi …"],["believe","ishonmoq"],["think","o‘ylamoq"],["expect","umid qilmoq"],["to be sure","ishonch hosil qilmoq"],["probably","balki"],["perhaps","ehtimol"]],
 e:[[0,"I think it ___ rain tomorrow.","will",["will","is","did"]],[1,"She ___ not come to the party.","will",["will","has","was"]],[2,"___ you help me tomorrow?","Will",["Will","Are","Did"]]]},
 {n:"Past Continuous",u:"O‘tgan davomiy zamon",m:4,
-c:[["O‘tgan zamonda aniq bir paytda davom qilayotgan ish: at + “time”","At six o’clock I was cooking dinner.","Soat oltida men kechki ovqat tayyorlayotgan edim."],["O‘tgan zamonda ma’lum davr davomida davom etgan ish: all / the whole + “time”","She was reading the whole evening.","U butun kech kitob o‘qidi."],["Bog‘lovchilar: when (S + was/were + Ving + when + S + V2) · while (… + while + S + was/were + Ving) · as (-b, -ib)","I was sleeping when you called.","Siz qo‘ng‘iroq qilganingizda men uxlayotgan edim."]],
+c:[["O‘tgan zamonda aniq bir paytda davom qilayotgan ishlar: at + “time”","At six o’clock I was cooking dinner.","Soat oltida men kechki ovqat tayyorlayotgan edim."],["O‘tgan zamonda ma’lum bir davr ichida davom qilgan ish: all + “time”, the whole + “time” (+ long)","She was reading the whole evening.","U butun kech kitob o‘qidi."],["Bog‘lovchilar:<br>1) when — -da, paytida, qachonki: S + was/were + Ving + when + S + V2<br>2) while — -da, paytida (davomida): S + was/were + Ving + while + S + was/were + Ving<br>3) as — -b, -ib: As + S + was/were + Ving, S + V2 · S + V2 + as + S + was/were + Ving","I was sleeping when you called.<br>She was cooking while he was reading.<br>As I was walking, I met him.","Siz qo‘ng‘iroq qilganingizda men uxlayotgan edim.<br>U ovqat pishirayotgan paytda u kitob o‘qiyotgan edi.<br>Men yurib ketayotib uni uchratdim."]],
 f:["S + was/were + Ving","S + was/were + not + Ving","Was/Were + S + Ving ?"],
 x:["They were playing at five o’clock.","She wasn’t sleeping at that time.","Were you studying all day?"],
-s:[["at + time","soat … da"],["the whole + time","butun …"],["all + time","butun … davomida"],["when","-da, qachonki"],["while","-da, paytida"],["as","-b, -ib"]],
+s:[["at + time","soat … da"],["whole + time","butun …"],["all + time","butun … davomida"]],
 e:[[0,"I was ___ when you called.","sleeping",["slept","sleeping","sleep"]],[1,"They ___ not playing at that time.","were",["was","were","are"]],[2,"___ she reading all day?","Was",["Was","Were","Did"]]]},
 {n:"Present Perfect Simple",u:"Hozirgi tugallangan oddiy zamon",m:5,
-c:[["Natija: ish o‘tmishda bo‘lgan, natijasi hozirga ta’sir qiladi","I have lost my keys.","Men kalitlarimni yo‘qotdim (hozir yo‘q)."],["So‘nggi yangiliklar","The president has just arrived.","Prezident hozirgina yetib keldi."],["Tajriba: It is the first/second/third time + S + have/has + V3","It is the first time I have seen the sea.","Men dengizni birinchi marta ko‘ryapman."],["Hayotiy tajriba: ever (odatda so‘roq gapda), never","Have you ever been to Paris?","Siz hech Parijda bo‘lganmisiz?"]],
+c:[["Natija: ish o‘tmishda bo‘lgan, natijasi hozirga ta’sir qiladi","I have lost my keys.","Men kalitlarimni yo‘qotdim (hozir yo‘q)."],["So‘nggi yangiliklar","The president has just arrived.","Prezident hozirgina yetib keldi."],["Tajriba: It is the first / second / third time (birinchi / ikkinchi / uchinchi marta) + S + have/has + V3","It is the first time I have seen the sea.","Men dengizni birinchi marta ko‘ryapman."],["ever — hech (odatda so‘roq gapda ishlatiladi)","Have you ever been to Paris?","Siz hech Parijda bo‘lganmisiz?"]],
 f:["S + have/has + V3 (d/ed)","S + have/has + not + V3 (d/ed)","Have/Has + S + V3 (d/ed) ?"],
 x:["She has finished her work.","I haven’t seen him yet.","Have you ever been to London?"],
-s:[["ever","hech (so‘roqda)"],["never","hech qachon"],["already","allaqachon"],["yet","hali (inkor/so‘roqda)"],["just","hozirgina"],["so far","hozirgacha"],["since","-dan beri (boshlangan vaqt)"],["for","davomida (oraliq vaqt)"]],
+s:[["ever","hech (so‘roq gapda)"],["never","hech qachon"],["since","-dan beri (boshlangan vaqt, since 5 o’clock)"],["for","oraliq vaqt (for an hour)"],["already","allaqachon"],["yet","hali ham (inkor va so‘roq gapda)"],["just","hozirgina"],["so far","hozirgacha"]],
 e:[[0,"I have just ___ my homework.","finished",["finished","finish","finishing"]],[1,"She ___ not seen this film yet.","has",["have","has","had"]],[2,"___ you ever been to Paris?","Have",["Have","Has","Did"]]]},
 {n:"Future Continuous",u:"Kelasi davomiy zamon",m:5,
-c:[["Kelasi zamonda aniq bir paytda davom qilayotgan ish: at this time / at + “time”","At this time tomorrow I will be flying to Dubai.","Ertaga shu vaqtda men Dubayga uchib ketayotgan bo‘laman."],["Kelasi zamondagi rejali ishlar: next + “time”, tomorrow","She will be working next Monday.","U kelasi dushanba ishlayotgan bo‘ladi."]],
+c:[["Kelasi zamonda aniq bir paytda davom qilayotgan ishlar uchun","I will be sleeping at ten.","Men soat o‘nda uxlayotgan bo‘laman."],["Kelasi zamondagi rejali ishlar uchun (at this time — shu vaqtda)","At this time tomorrow I will be flying to Dubai.","Ertaga shu vaqtda men Dubayga uchib ketayotgan bo‘laman."]],
 f:["S + will/shall + be + Ving","S + will/shall + not + be + Ving","Will/Shall + S + be + Ving ?"],
-x:["I will be sleeping at ten.","They won’t be working tomorrow.","Will you be waiting for me?"],
+x:["She will be working next Monday.","They won’t be working tomorrow.","Will you be waiting for me?"],
 s:[["at this time","shu vaqtda"],["at + time","soat … da"],["next + time","kelasi …"],["tomorrow","ertaga"]],
 e:[[0,"Next Monday she will be ___.","working",["work","worked","working"]],[1,"At this time tomorrow I will not ___ sleeping.","be",["be","been","am"]],[2,"___ you be waiting for me at five?","Will",["Will","Are","Do"]]]},
 {n:"Present Perfect Continuous",u:"Hozirgi tugallangan davomiy zamon",m:6,
-c:[["Ish o‘tmishda boshlanib, hozirgacha davom qilib kelmoqda (tugagan yoki tugamagan bo‘lishi mumkin)","I have been studying for two hours.","Men ikki soatdan beri o‘qiyapman."],["Alomat → izoh: S + am/is/are + tired, because + S + have/has + been + Ving","I am tired because I have been running.","Men charchadim, chunki yugurib keldim."]],
+c:[["Ish-harakat o‘tgan zamonda boshlanib, hozirgacha davom qilib tugadi (tugamasligi ham mumkin)","I have been studying for two hours.","Men ikki soatdan beri o‘qiyapman."],["Alomat (am/is/are) → izohi (Present Perfect Continuous): S + am/is/are + tired, because + S + have/has + been + Ving","I am tired because I have been running.","Men charchadim, chunki yugurib keldim."]],
 f:["S + have/has + been + Ving","S + have/has + not + been + Ving","Have/Has + S + been + Ving ?"],
-x:["She has been working since morning.","They haven’t been waiting long.","How long have you been waiting?"],
-s:[["for","davomida (oraliq vaqt)"],["since","-dan beri (boshlangan vaqt)"],["because","chunki"],["How long","qancha vaqtdan beri"]],
-e:[[0,"He has been ___ since morning.","working",["worked","working","work"]],[1,"We have not ___ waiting for long.","been",["been","be","being"]],[2,"How long ___ you been waiting?","have",["have","has","had"]]]},
+x:["She has been working since morning.","They haven’t been waiting long.","Have you been waiting for me?"],
+s:[["for","oraliq vaqt (davomida)"],["since","boshlangan vaqt (-dan beri)"]],
+e:[[0,"He has been ___ since morning.","working",["worked","working","work"]],[1,"We have not ___ waiting for long.","been",["been","be","being"]],[2,"___ she been working since morning?","Has",["Has","Have","Had"]]]},
+{n:"How long",u:"Qachondan beri",m:5,p:1,
+c:[["Holat fe’llari (to be ill, to be busy, to be happy) bilan → Present Perfect Simple: How long + have/has + S + V3 ?","How long has she been ill?","U qachondan beri kasal?"],["Harakat fe’llari (run, read, write) bilan → Present Perfect Continuous: How long + have/has + S + been + Ving ?","How long have you been reading?","Siz qachondan beri o‘qiyapsiz?"]],
+f:["How long + have/has + S + V3 ?   (holat fe’llari)","How long + have/has + S + been + Ving ?   (harakat fe’llari)"],
+k:[2,2],a:["Present Perfect Simple","Present Perfect Continuous"],
+x:["How long has she been ill?","How long have you been reading?"],
+s:[["How long","qachondan beri"]],sz:{"How long":["Present Perfect Simple","Present Perfect Continuous"]},
+e:[[2,"How long ___ she been ill?","has",["has","have","had"]],[2,"How long have you ___ reading?","been",["been","be","being"]],[2,"How long ___ they known each other?","have",["have","has","had"]]]},
 {n:"Past Perfect Simple",u:"O‘tgan tugallangan oddiy zamon",m:6,
-c:[["O‘tgan zamonda bo‘lgan ikki ishdan oldin bo‘lgan ish: S + had + V3 + before + S + V2 · By the time + S + V2, S + had + V3","She had left before I arrived.","Men yetib kelmasimdan oldin u ketgan edi."],["when / after: S + V2 + when/after + S + had + V3","He went out after he had eaten.","U ovqatlangandan keyin tashqariga chiqdi."],["Bog‘lovchilar: S + had + hardly/barely/scarcely + V3 + when + S + V2 · No sooner + S + had + V3 + than + S + V2","I had hardly closed the door when the phone rang.","Eshikni yopishim bilan telefon jiringladi."]],
+c:[["O‘tgan zamonda bo‘lgan ikki ishdan oldin bo‘lgan ish:<br>• before — oldin; by the time — -gacha: S + had + V3 + before / by the time + S + V2<br>• when — keyin; after — keyin: S + V2 + when / after + S + had + V3","She had left before I arrived.<br>He went out after he had eaten.","Men yetib kelmasimdan oldin u ketgan edi.<br>U ovqatlangandan keyin tashqariga chiqdi."],["Bog‘lovchilar:<br>1) hardly / barely / scarcely … when — arang, zo‘rg‘a: S + had + hardly/barely/scarcely + V3 + when + S + V2<br>2) no sooner … than — ko‘p o‘tmay: No sooner + had + S + V3 + than + S + V2","I had hardly closed the door when the phone rang.<br>No sooner had he left than it started to rain.","Eshikni arang yopgan edimki, telefon jiringladi.<br>U ketishi bilan yomg‘ir yog‘a boshladi."]],
 f:["S + had + V3","S + had + not + V3","Had + S + V3 ?"],
 x:["She had finished her work before five.","They hadn’t eaten before we came.","Had he left by the time you arrived?"],
-s:[["before","oldin"],["by the time","-guncha"],["when","qachonki / keyin"],["after","keyin"],["hardly … when","darrov"],["barely … when","darrov"],["scarcely … when","darrov"],["no sooner … than","ko‘p o‘tmay"],["by + time","-gacha"],["yesterday","kecha"]],
+s:[["by + time","-gacha"],["yesterday","kecha"]],
 e:[[0,"She had ___ before I arrived.","left",["left","leave","leaving"]],[1,"By the time he came, we had not ___.","eaten",["ate","eaten","eat"]],[2,"___ they finished the work before noon?","Had",["Had","Have","Did"]]]},
 {n:"Future Perfect Simple",u:"Kelasi tugallangan oddiy zamon",m:7,
-c:[["Kelasi zamonda aniq bir vaqtgacha tugallanadigan ish: by + “time”","I will have finished my work by Friday.","Men ishimni juma kunigacha tugatgan bo‘laman."],["Kelajakdagi boshqa ishdan oldin tugagan bo‘ladigan ish: by the time","By the time you come, I will have cooked dinner.","Siz kelguningizcha men kechki ovqatni pishirgan bo‘laman."]],
-f:["S + will/shall + have + V3","S + will/shall + not + have + V3","Will/Shall + S + have + V3 ?"],
+c:[["Kelasi zamonda aniq bir paytgacha davom qilib tugaydi: by + “time”","I will have finished my work by Friday.","Men ishimni juma kunigacha tugatgan bo‘laman."]],
+f:["S + will/shall + have + V3 (d/ed)","S + will/shall + not + have + V3 (d/ed)","Will/Shall + S + have + V3 (d/ed) ?"],
 x:["She will have left by then.","I won’t have finished by Monday.","Will he have arrived by noon?"],
-s:[["by + time","-gacha"],["by the time","-guncha"],["tomorrow","ertaga"]],
+s:[["by + time","-gacha"],["tomorrow","ertaga"]],
 e:[[0,"By 2030 I will have ___ university.","finished",["finish","finished","finishing"]],[1,"She will not have ___ by then.","left",["left","leave","leaving"]],[2,"___ they have finished by noon?","Will",["Will","Have","Did"]]]},
 {n:"Past Perfect Continuous",u:"O‘tgan tugallangan davomiy zamon",m:7,
-c:[["O‘tgan zamonda aniq bir paytgacha davom qilgan ish: for + “time”, by + “time”","He had been working for two hours before she came.","U kelguncha ikki soat ishlagan edi."],["O‘tgan zamondagi alomat → izoh: S + was/were + sifat, because + S + had + been + Ving","He was tired because he had been running.","U charchagan edi, chunki yugurgan edi."]],
+c:[["O‘tgan zamonda boshlanib, aniq bir vaqtgacha ma’lum muddat davom qilib tugadi","He had been working for two hours before she came.","U kelguncha ikki soat ishlagan edi."],["O‘tgan zamondagi alomat (was/were) → izohi (Past Perfect Continuous)","He was tired. He had been running.","U charchagan edi. U yugurgan edi."]],
 f:["S + had + been + Ving","S + had + not + been + Ving","Had + S + been + Ving ?"],
 x:["She had been waiting for an hour.","They hadn’t been working before noon.","Had you been sleeping when I called?"],
-s:[["for","davomida"],["by + time","-gacha"],["yesterday","kecha"],["because","chunki"]],
+s:[["for + time","… davomida"],["by + time","-gacha"],["yesterday","kecha"]],
 e:[[0,"He had been ___ for two hours.","running",["ran","running","run"]],[1,"They had not ___ working before noon.","been",["been","be","being"]],[2,"___ she been waiting for an hour?","Had",["Had","Has","Was"]]]},
 {n:"Future Perfect Continuous",u:"Kelasi tugallangan davomiy zamon",m:8,
-c:[["Kelasi zamonda aniq bir paytgacha davom qilib kelgan bo‘ladigan ish: for + “time”, by + “time”","By June he will have been working here for five years.","Iyunga kelib u bu yerda besh yildan beri ishlayotgan bo‘ladi."]],
+c:[["Kelasi zamonda aniq bir paytgacha ma’lum muddat davom qilib tugaydi: for + “time”, by + “time”","By next June he will have been working here for five years.","Kelasi iyunga kelib u bu yerda besh yil ishlagan bo‘ladi."]],
 f:["S + will/shall + have + been + Ving","S + will/shall + not + have + been + Ving","Will/Shall + S + have + been + Ving ?"],
 x:["We will have been walking for two hours.","She won’t have been sleeping long.","Will you have been working for a year?"],
-s:[["for","davomida"],["by + time","-gacha"],["tomorrow","ertaga"]],
+s:[["for","oraliq vaqt (davomida)"],["by + time","-gacha"],["tomorrow","ertaga"]],
 e:[[0,"We will have been ___ for two hours by noon.","walking",["walked","walk","walking"]],[1,"She will not have ___ sleeping long.","been",["been","be","being"]],[2,"___ you have been working for a year by May?","Will",["Will","Are","Have"]]]}
 ];
+var W={1:[["afraid","adj.","qo‘rqqan","😨"],["agree","v.","rozi bo‘lmoq","🤝"],["angry","adj.","jahli chiqqan","😠"],["arrive","v.","yetib kelmoq","🛬"],["attack","v.","hujum qilmoq","⚔️"],["bottom","n.","tag, pastki qism","⬇️"],["clever","adj.","aqlli, ziyrak","🧠"],["cruel","adj.","shafqatsiz","😈"],["finally","adv.","nihoyat","🏁"],["hide","v.","yashirinmoq","🙈"],["hunt","v.","ov qilmoq","🏹"],["lot","n.","juda ko‘p","📚"],["middle","n.","o‘rta","🎯"],["moment","n.","lahza","⏱️"],["pleased","adj.","xursand, mamnun","😊"],["promise","v.","va’da bermoq","🤞"],["reply","v.","javob bermoq","💬"],["safe","adj.","xavfsiz","🛡️"],["trick","n.","hiyla","🎩"],["well","adv.","yaxshi","👍"]]};
 /* ====== FIREBASE SOZLAMASI (o‘zingizning config) ====== */
 var FBC={apiKey:"AIzaSyB3Svbp_jbxy_GbeJ5tvp50MKarDYFyi8k",authDomain:"grammatika-5885.firebaseapp.com",projectId:"grammatika-5885",storageBucket:"grammatika-5885.firebasestorage.app",messagingSenderId:"651427383778",appId:"1:651427383778:web:a91e29789e385f0bf1d1bb"};
 /* ====================================================== */
@@ -175,7 +192,7 @@ async function nkey(n){var b=await crypto.subtle.digest("SHA-1",new TextEncoder(
 var LV=[["Bronza",0,"🥉"],["Silver",10,"🥈"],["Oltin",25,"🥇"],["Platina",45,"💠"],["Kristal",70,"🔷"],["Olmos",100,"💎"],["Master",135,"🎖️"],["Grandmaster",175,"👑"],["Champion",220,"🏆"],["Legenda",270,"🔥"]];
 function lvOf(sc){var l=0;for(var i=0;i<LV.length;i++)if(sc>=LV[i][1])l=i;return l}
 function lvl(){var l=lvOf(ME.sc),nx=LV[l+1];return{n:l+1,name:LV[l][0],ic:LV[l][2],pct:nx?Math.round((ME.sc-LV[l][1])/(nx[1]-LV[l][1])*100):100,nx:nx}}
-function stars(i){var m=T[i].m,d=Math.min(m,ME.att["z"+i]||0);return"★".repeat(d)+"☆".repeat(m-d)}
+function stars(i){var m=T[i].m,d=Math.min(m,ME.att["z_"+K(T[i].n)]||0);return"★".repeat(d)+"☆".repeat(m-d)}
 function save(now){clearTimeout(MT);var f=function(){if(ME&&UID)db.collection("players").doc(UID).set({name:ME.name,sc:ME.sc,c:ME.c,w:ME.w,att:ME.att,ts:Date.now()}).catch(function(){})};if(now)f();else MT=setTimeout(f,500)}
 async function loadMe(u){UID=u.uid;var s=await db.collection("players").doc(UID).get();if(!s.exists)return false;var p=s.data();ME={name:p.name,sc:+p.sc||0,c:+p.c||0,w:+p.w||0,att:p.att||{},rank:0};return true}
 function login(msg){ME=null;UID=null;window.onbeforeunload=null;
@@ -201,7 +218,7 @@ async function lbGet(){var s=await db.collection("players").orderBy("sc","desc")
 function home(){V={};window.onbeforeunload=null;var L=lvl();
  var h='<div class="top"><span class="lgs">'+LOGO+'</span><h1>'+esc(ME.name)+'</h1><span class="pill">⭐ '+fmt(ME.sc)+'</span><span class="pill" id="rk">🏆 #'+(ME.rank||"–")+'</span></div>'+
  '<div class="hero"><small>Daraja '+L.n+' / 10</small><br><b>'+L.ic+' '+L.name+'</b><div class="bar"><i style="width:'+L.pct+'%"></i></div><small>'+(L.nx?fmt(L.nx[1]-ME.sc)+' ball → '+L.nx[2]+' '+L.nx[0]:'Eng yuqori daraja!')+'</small></div>'+
- '<div class="tabs"><button class="btn" onclick="quiz(\'test\',-1)">🎯 Umumiy test</button><button class="btn g" onclick="board()">🏆 Reyting</button></div><div class="grid" style="margin-top:14px">';
+ '<div class="tabs"><button class="btn" onclick="quiz(\'test\',-1)">🎯 Umumiy test</button><button class="btn g" onclick="board()">🏆 Reyting</button></div><button class="btn g" style="width:100%;margin-top:10px" onclick="lex()">📚 4000 Essential English Words 1</button><div class="grid" style="margin-top:14px">';
  T.forEach(function(t,i){h+='<button class="card" style="animation-delay:'+i*40+'ms" onclick="topic('+i+')"><b>'+t.n+'</b><small>'+t.u+'</small><span class="st">'+stars(i)+'</span></button>'});
  $("#app").innerHTML=h+'</div><p style="text-align:center;margin-top:22px"><button class="btn g" onclick="out()">Chiqish</button></p>';
  lbGet().then(function(){var r=$("#rk");if(r)r.textContent="🏆 #"+(ME.rank||"–")}).catch(function(){})}
@@ -212,41 +229,66 @@ async function board(){var hd='<div class="top"><button class="btn g" onclick="h
   L.forEach(function(x,i){var lv=LV[lvOf(x.sc||0)];h+='<div class="row'+(x.id===UID?' me':'')+'" style="animation-delay:'+Math.min(i,15)*30+'ms"><span class="rn">'+(["🥇","🥈","🥉"][i]||i+1)+'</span><div class="nm"><b>'+esc(x.name||"?")+'</b><small>'+lv[2]+' '+lv[0]+'</small></div><span class="num">'+((x.c||0)+(x.w||0))+'</span><span class="num bad">'+(x.w||0)+'</span><span class="num sc">'+fmt(x.sc||0)+'</span></div>'});
   $("#app").innerHTML=h}
  catch(e){$("#app").innerHTML=hd+'<div class="box">Reytingni yuklab bo‘lmadi. Internet yoki Firestore qoidalarini tekshiring.</div>'}}
+function hasSig(t){return t.s.length>0&&!t.nsq}
+function fk(t,k){return t.k?t.k[k]:k}
+function tz(t,k){return t.a?t.a[k]:t.n}
 function topic(i){var t=T[i],c=["#12a36a","#e5484d","#6c4cf1"],g=["+","−","?"],nn=["①","②","③","④"];
  var h='<div class="top"><button class="btn g" onclick="home()">←</button><h1>'+t.n+'</h1></div><div class="box"><small style="color:var(--mu)">'+t.u+'</small><div class="st" style="margin:4px 0">'+stars(i)+'</div><small style="color:var(--mu)">Yulduz: testda kamida 70% to‘g‘ri javob uchun +1</small><div class="sec">📌 Ishlatilish holatlari</div>';
  t.c.forEach(function(x,k){h+='<div class="uc"><b class="nn">'+nn[k]+'</b><div>'+x[0]+'<div class="ex">'+x[1]+'<small>'+x[2]+'</small></div></div></div>'});
  h+='</div><div class="box"><div class="sec">🧩 Formulalar</div>';
- t.f.forEach(function(f,k){h+='<div class="f2"><span class="tag" style="background:'+c[k]+'">'+g[k]+'</span><div>'+f+'<div class="ex">'+t.x[k]+'</div></div></div>'});
- h+='</div><div class="box"><div class="sec">🚦 Signal words</div>'+t.s.map(function(x){return'<span class="chip"><b>'+x[0]+'</b> — '+x[1]+'</span>'}).join("")+'</div><p class="lock">⚠️ Mashq, tartib, signal words va testga kirgach, orqaga qaytish uchun kamida 1 ta savolga javob berish kerak.</p><div class="tabs"><button class="btn" onclick="quiz(\'mashq\','+i+')">✏️ Mashq</button><button class="btn" onclick="quiz(\'tartib\','+i+')">🔀 Tartib</button><button class="btn" onclick="quiz(\'signal\','+i+')">🚦 Signal words</button><button class="btn" onclick="quiz(\'test\','+i+')">📝 Test</button></div>';
+ t.f.forEach(function(f,k){var q=fk(t,k);h+='<div class="f2"><span class="tag" style="background:'+c[q]+'">'+g[q]+'</span><div>'+(t.a?'<b class="tl">'+t.a[k]+'</b> ':'')+f+'<div class="ex">'+t.x[k]+'</div></div></div>'});
+ h+='</div>';
+ if(t.s.length)h+='<div class="box"><div class="sec">🚦 Signal words</div>'+t.s.map(function(x){return'<span class="chip"><b>'+x[0]+'</b> — '+x[1]+(x[2]?' <i class="gt">('+x[2]+')</i>':'')+'</span>'}).join("")+'</div>';
+ h+='<p class="lock">⚠️ Mashq, tartib, signal words va testga kirgach, orqaga qaytish uchun kamida 1 ta savolga javob berish kerak.</p><div class="tabs"><button class="btn" onclick="quiz(\'mashq\','+i+')">✏️ Mashq</button><button class="btn" onclick="quiz(\'tartib\','+i+')">🔀 Tartib</button>'+(hasSig(t)?'<button class="btn" onclick="quiz(\'signal\','+i+')">🚦 Signal words</button>':'')+'<button class="btn" onclick="quiz(\'test\','+i+')">📝 Test</button></div>';
  $("#app").innerHTML=h}
 var FM=[["➕ Darak gap","f0","darak"],["➖ Inkor gap","f1","inkor"],["❓ So‘roq gap","f2","so‘roq"]];
 function fm(k){return'<span class="fm '+FM[k][1]+'">'+FM[k][0]+'</span>'}
 function K(s){return s.replace(/\W/g,"_")}
 function mc(q,a,o,key){return{k:"mc",q:q,a:Array.isArray(a)?a:[a],o:sh(o),key:K(key)}}
-function tn(n){return[n].concat(sh(T.map(function(t){return t.n}).filter(function(x){return x!==n})).slice(0,3))}
-function qpool(i){var t=T[i],P=[];
- t.e.forEach(function(e,k){P.push(mc(fm(e[0])+e[1],e[2],e[3],"M"+i+"_"+k))});
- t.x.forEach(function(s,k){P.push(mc("“"+s+"” — qaysi zamon?",t.n,tn(t.n),"G"+i+"_"+k))});
- t.f.forEach(function(f,k){P.push(mc("“"+f+"” — qaysi zamonning "+FM[k][2]+" gap formulasi?",t.n,tn(t.n),"F"+i+"_"+k))});return P}
-function ords(i){return T[i].x.map(function(s,k){return{k:"ord",q:fm(k)+"So‘zlarni to‘g‘ri tartibda joylang",a:s,w:sh(s.split(" ")),key:K("T"+i+"_"+k)}})}
-function sigQ(i,w){var ok=[],uz="";T.forEach(function(t){t.s.forEach(function(x){if(x[0]===w){ok.push(t.n);if(!uz)uz=x[1]}})});
- var no=sh(T.filter(function(t){return ok.indexOf(t.n)<0}).map(function(t){return t.n})).slice(0,3);
- return mc("“"+w+"” ("+uz+") — qaysi zamonning signal so‘zi?",ok,[ok[0]].concat(no),"S"+i+"_"+w)}
-function build(kind,i){
- if(kind=="mashq")return sh(qpool(i));
+function tn(n){return[n].concat(sh(T.filter(function(t){return !t.p&&t.n!==n}).map(function(t){return t.n})).slice(0,3))}
+function qpool(i){var t=T[i],P=[],id=K(t.n);
+ t.e.forEach(function(e,k){P.push(mc(fm(e[0])+e[1],e[2],e[3],"M"+id+"_"+k))});
+ t.x.forEach(function(s,k){P.push(mc("“"+s+"” — qaysi zamon?",tz(t,k),tn(tz(t,k)),"G"+id+"_"+k))});
+ if(!t.nf)t.f.forEach(function(f,k){P.push(mc("“"+f+"” — qaysi zamonning "+FM[fk(t,k)][2]+" gap formulasi?",tz(t,k),tn(tz(t,k)),"F"+id+"_"+k))});return P}
+function ords(i){var t=T[i],id=K(t.n);return t.x.map(function(s,k){return{k:"ord",q:fm(fk(t,k))+"So‘zlarni to‘g‘ri tartibda joylang",a:s,w:sh(s.split(" ")),key:K("T"+id+"_"+k)}})}
+function sigQ(i,w){var ok=[],uz="";
+ T.forEach(function(t){t.s.forEach(function(x){if(x[0]===w&&!uz)uz=x[1]});
+  if(t.p){var z=t.sz&&t.sz[w];if(z)z.forEach(function(n){if(ok.indexOf(n)<0)ok.push(n)})}
+  else if(t.s.some(function(x){return x[0]===w}))ok.push(t.n)});
+ var no=sh(T.filter(function(t){return !t.p&&ok.indexOf(t.n)<0}).map(function(t){return t.n})).slice(0,3);
+ return mc("“"+w+"” ("+uz+") — qaysi zamonning signal so‘zi?",ok,[ok[0]].concat(no),"S"+K(T[i].n)+"_"+w)}
+function build(kind,i){var t=i>=0?T[i]:null;
+ if(kind=="mashq")return sh(qpool(i)).slice(0,10);
  if(kind=="tartib")return sh(ords(i));
- if(kind=="signal")return sh(T[i].s).slice(0,6).map(function(x){return sigQ(i,x[0])});
- if(i>=0)return sh(qpool(i).concat(ords(i),sh(T[i].s).slice(0,3).map(function(x){return sigQ(i,x[0])}))).slice(0,10);
- var A=[];T.forEach(function(_,x){A=A.concat(qpool(x),ords(x),[sigQ(x,sh(T[x].s)[0][0])])});return sh(A).slice(0,12)}
+ if(kind=="signal")return sh(t.s).slice(0,6).map(function(x){return sigQ(i,x[0])});
+ if(i>=0)return sh(qpool(i).concat(ords(i),hasSig(t)?sh(t.s).slice(0,3).map(function(x){return sigQ(i,x[0])}):[])).slice(0,10);
+ var A=[];T.forEach(function(u,x){A=A.concat(qpool(x),ords(x));if(hasSig(u))A.push(sigQ(x,sh(u.s)[0][0]))});return sh(A).slice(0,12)}
+function lex(){V={};window.onbeforeunload=null;
+ var h='<div class="top"><button class="btn g" onclick="home()">←</button><h1>📚 4000 Essential Words 1</h1></div><div class="grid">';
+ for(var u=1;u<=30;u++){var has=!!W[u];h+='<button class="card" style="animation-delay:'+u*25+'ms'+(has?'':';filter:grayscale(1);opacity:.7')+'" onclick="'+(has?'unit('+u+')':'soon()')+'"><b>Unit '+u+'</b><small>'+(has?W[u].length+' ta so‘z':'🔒 tez orada')+'</small>'+(has?'<span class="st">'+ustars(u)+'</span>':'')+'</button>'}
+ $("#app").innerHTML=h+'</div>'}
+function soon(){alert("Bu unit hali qo‘shilmagan.")}
+function ustars(u){var d=Math.min(3,ME.att["zu_"+u]||0);return"★".repeat(d)+"☆".repeat(3-d)}
+function unit(u){var h='<div class="top"><button class="btn g" onclick="lex()">←</button><h1>Unit '+u+'</h1></div><div class="box"><div class="st">'+ustars(u)+'</div><small style="color:var(--mu)">Yulduz: testda kamida 70% to‘g‘ri javob uchun +1</small><div class="sec">🔤 So‘zlar</div>';
+ W[u].forEach(function(w){h+='<div class="wd"><span class="em">'+w[3]+'</span><div><b>'+w[0]+'</b> <small>'+w[1]+'</small></div><span class="uz">'+w[2]+'</span></div>'});
+ $("#app").innerHTML=h+'</div><p class="lock">⚠️ Mashq va testga kirgach, orqaga qaytish uchun kamida 1 ta savolga javob berish kerak.</p><div class="tabs"><button class="btn" onclick="vquiz(\'vm\','+u+')">✏️ So‘z → tarjima</button><button class="btn" onclick="vquiz(\'vt\','+u+')">🔁 Tarjima → so‘z</button><button class="btn" onclick="vquiz(\'vy\','+u+')">⌨️ Yozish</button><button class="btn" onclick="vquiz(\'vs\','+u+')">📝 Test</button></div>'}
+function vq(u,w,ty){var L=W[u],key="W"+u+"_"+w[0]+"_"+ty,oth=sh(L.filter(function(x){return x!==w}));
+ if(ty=="m")return mc(w[3]+" <b>"+w[0]+"</b> <small>("+w[1]+")</small> — o‘zbekchasi?",w[2],oth.slice(0,3).map(function(x){return x[2]}).concat([w[2]]),key);
+ if(ty=="t")return mc(w[3]+" <b>"+w[2]+"</b> — inglizchasi?",w[0],oth.slice(0,3).map(function(x){return x[0]}).concat([w[0]]),key);
+ return{k:"txt",q:w[3]+" <b>"+w[2]+"</b> <small>("+w[1]+")</small><br>Inglizcha yozing ("+w[0].length+" harf, “"+w[0][0]+"…”)",a:w[0],key:K(key)}}
+function vquiz(kind,u){var L=sh(W[u]).slice(0,10),ty={vm:"m",vt:"t",vy:"y"};
+ V={kind:kind,vu:u,i:-2,Q:L.map(function(w,i){return vq(u,w,ty[kind]||["m","t","y"][i%3])}),x:0,ans:0,ok:0,gain:0,sel:[],done:false};
+ window.onbeforeunload=function(e){if(V.ans<1){e.preventDefault();return""}};qs()}
+function chkt(){var q=V.Q[V.x],e=$("#ti");if(V.done||!e||!e.value.trim())return;e.disabled=true;fin(e.value.trim().toLowerCase()==q.a.toLowerCase(),q.a)}
 function quiz(kind,i){V={kind:kind,i:i,Q:build(kind,i),x:0,ans:0,ok:0,gain:0,sel:[],done:false};
  window.onbeforeunload=function(e){if(V.ans<1){e.preventDefault();return""}};qs()}
-function back(){if(V.ans<1)return;window.onbeforeunload=null;V.i>=0?topic(V.i):home()}
+function back(){if(V.ans<1)return;window.onbeforeunload=null;V.vu?unit(V.vu):V.i>=0?topic(V.i):home()}
 function unlock(){var b=document.querySelector(".top .btn");if(b)b.disabled=false;var l=document.querySelector(".lock");if(l)l.remove()}
 function qs(){var q=V.Q[V.x],p=Math.round(V.x/V.Q.length*100),lock=V.ans<1;
- var h='<div class="top"><button class="btn g" '+(lock?'disabled':'')+' onclick="back()">←</button><h1>'+({mashq:"✏️ Mashq",tartib:"🔀 Tartib",signal:"🚦 Signal words",test:"📝 Test"})[V.kind]+'</h1><span class="pill" id="gp">'+(V.gain>0?"+":"")+fmt(V.gain)+'</span></div><div class="pg"><i style="width:'+p+'%"></i></div><div class="box"><div class="q">'+q.q+'</div>';
+ var h='<div class="top"><button class="btn g" '+(lock?'disabled':'')+' onclick="back()">←</button><h1>'+({mashq:"✏️ Mashq",tartib:"🔀 Tartib",signal:"🚦 Signal words",test:"📝 Test",vm:"✏️ So‘z → tarjima",vt:"🔁 Tarjima → so‘z",vy:"⌨️ Yozish",vs:"📝 Test"})[V.kind]+'</h1><span class="pill" id="gp">'+(V.gain>0?"+":"")+fmt(V.gain)+'</span></div><div class="pg"><i style="width:'+p+'%"></i></div><div class="box"><div class="q">'+q.q+'</div>';
  if(q.k=="mc")q.o.forEach(function(o,k){h+='<button class="opt" onclick="pick('+k+')">'+esc(o)+'</button>'});
- else{V.sel=[];h+='<div class="slot" id="sl"></div><div id="bk">'+q.w.map(function(w,k){return'<button class="w s" data-k="'+k+'" onclick="addw('+k+')">'+esc(w)+'</button>'}).join("")+'</div><p><button class="btn" onclick="chk()">Tekshirish</button></p>'}
- $("#app").innerHTML=h+'<div id="fb"></div></div>'+(lock?'<p class="lock">🔒 Orqaga qaytish uchun kamida 1 ta savolga javob bering</p>':'')}
+ else if(q.k=="txt"){h+='<input id="ti" placeholder="Inglizcha so‘z" autocomplete="off" autocapitalize="off" spellcheck="false" onkeydown="if(event.key===\'Enter\')chkt()"><p><button class="btn" onclick="chkt()">Tekshirish</button></p>'}else{V.sel=[];h+='<div class="slot" id="sl"></div><div id="bk">'+q.w.map(function(w,k){return'<button class="w s" data-k="'+k+'" onclick="addw('+k+')">'+esc(w)+'</button>'}).join("")+'</div><p><button class="btn" onclick="chk()">Tekshirish</button></p>'}
+ $("#app").innerHTML=h+'<div id="fb"></div></div>'+(lock?'<p class="lock">🔒 Orqaga qaytish uchun kamida 1 ta savolga javob bering</p>':'');var ti=$("#ti");if(ti)ti.focus()}
 function addw(k){if(V.done)return;V.sel.push(k);draw()}
 function rmw(n){if(V.done)return;V.sel.splice(n,1);draw()}
 function draw(){var q=V.Q[V.x];$("#sl").innerHTML=V.sel.map(function(k,n){return'<button class="w" onclick="rmw('+n+')">'+esc(q.w[k])+'</button>'}).join("");
@@ -261,9 +303,10 @@ function fin(good,ans){V.done=true;V.ans++;var q=V.Q[V.x],n=ME.att[q.key]||0,d,m
  $("#fb").innerHTML=m+'<button class="btn" onclick="nx()">'+(V.x==V.Q.length-1?"Natija":"Keyingi →")+'</button>';
  unlock();$("#gp").textContent=(V.gain>0?"+":"")+fmt(V.gain)}
 function nx(){V.done=false;V.x++;if(V.x>=V.Q.length)return res();qs();unlock()}
-function res(){var all=V.ok==V.Q.length;if(V.kind=="test"&&V.i>=0&&V.ok>=Math.ceil(V.Q.length*0.7))ME.att["z"+V.i]=Math.min(T[V.i].m,(ME.att["z"+V.i]||0)+1);
+function res(){var all=V.ok==V.Q.length;if(V.kind=="test"&&V.i>=0&&V.ok>=Math.ceil(V.Q.length*0.7))ME.att["z_"+K(T[V.i].n)]=Math.min(T[V.i].m,(ME.att["z_"+K(T[V.i].n)]||0)+1);
+ if(V.kind=="vs"&&V.ok>=Math.ceil(V.Q.length*0.7))ME.att["zu_"+V.vu]=Math.min(3,(ME.att["zu_"+V.vu]||0)+1);
  save(true);window.onbeforeunload=null;
- $("#app").innerHTML='<div class="top"><h1>Natija</h1><span class="pill">⭐ '+fmt(ME.sc)+'</span></div><div class="box"><div class="big">'+(all?"🏆":V.ok>=V.Q.length/2?"👏":"💪")+'</div><div class="q" style="text-align:center">'+V.ok+' / '+V.Q.length+' to‘g‘ri</div><p style="text-align:center">Shu sessiyada: <b>'+(V.gain>0?"+":"")+fmt(V.gain)+'</b> ball</p></div><div class="tabs"><button class="btn" onclick="quiz(V.kind,V.i)">🔁 Qayta</button><button class="btn g" onclick="'+(V.i>=0?'topic('+V.i+')':'home()')+'">← Orqaga</button></div>'}
+ $("#app").innerHTML='<div class="top"><h1>Natija</h1><span class="pill">⭐ '+fmt(ME.sc)+'</span></div><div class="box"><div class="big">'+(all?"🏆":V.ok>=V.Q.length/2?"👏":"💪")+'</div><div class="q" style="text-align:center">'+V.ok+' / '+V.Q.length+' to‘g‘ri</div><p style="text-align:center">Shu sessiyada: <b>'+(V.gain>0?"+":"")+fmt(V.gain)+'</b> ball</p></div><div class="tabs"><button class="btn" onclick="V.vu?vquiz(V.kind,V.vu):quiz(V.kind,V.i)">🔁 Qayta</button><button class="btn g" onclick="'+(V.vu?'unit('+V.vu+')':V.i>=0?'topic('+V.i+')':'home()')+'">← Orqaga</button></div>'}
 ["copy","cut","contextmenu","selectstart","dragstart"].forEach(function(e){document.addEventListener(e,function(ev){var x=ev.target&&ev.target.nodeType===3?ev.target.parentElement:ev.target;if(!(x&&x.closest&&x.closest("input")))ev.preventDefault()})});
 login();
 try{firebase.initializeApp(FBC);auth=firebase.auth();db=firebase.firestore();
