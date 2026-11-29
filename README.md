@@ -1,3 +1,4 @@
+![Image Alt]()
  GRAMUZ — Grammatika
 
 GRAMUZ — ingliz tilini oson, tushunarli va samarali o‘rganish uchun yaratilgan ta'lim platformasi.
