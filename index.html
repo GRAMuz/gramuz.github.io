@@ -213,7 +213,20 @@ var WS={
 30:"above:tepasida|ahead:oldinda|amount:miqdor|belief:ishonch|center:markaz|common:umumiy; keng tarqalgan|cost:narx; turmoq|demonstrate:namoyish qilmoq|different:boshqacha|evidence:dalil|honesty:halollik|idiom:idioma|independent:mustaqil|inside:ichida|master:ustoz; o‘zlashtirmoq|memory:xotira|proper:to‘g‘ri, mos|scan:ko‘zdan kechirmoq|section:bo‘lim|surface:sirt"};
 for(var wu in WS)W[wu]=WS[wu].split("|").map(function(s){var i=s.indexOf(":");return[s.slice(0,i),"",s.slice(i+1),""]});
 function pos(w){return w[1]?" <small>("+w[1]+")</small>":""}
-function say(w){try{var s=window.speechSynthesis;if(!s)return;s.cancel();var u=new SpeechSynthesisUtterance(w);u.lang="en-US";u.rate=0.85;var v=s.getVoices().filter(function(x){return /^en[-_](US|GB)/i.test(x.lang)});if(v.length)u.voice=v.find(function(x){return /Google|Samantha|Natural|Aria|Jenny/i.test(x.name)})||v[0];s.speak(u)}catch(e){}}
+/* ====== ELEVENLABS OVOZI: kalitni shu yerga qo‘ying (pastdagi tushuntirishga qarang) ====== */
+var ELEVEN_KEY="",ELEVEN_VOICE="cfWx14ZbaEUT4BjIA5tH",ELEVEN_MODEL="eleven_flash_v2_5";
+/* ======================================================================================= */
+var AUD=null,MEM={};
+function sayBrowser(w){try{var s=window.speechSynthesis;if(!s)return;var u=new SpeechSynthesisUtterance(w);u.lang="en-US";u.rate=0.85;var v=s.getVoices().filter(function(x){return /^en[-_](US|GB)/i.test(x.lang)}),l=v.filter(function(x){return x.localService}),q=l.length?l:v;if(q.length)u.voice=q[0];if(s.speaking||s.pending)s.cancel();s.speak(u)}catch(e){}}
+async function eleven(w){if(MEM[w])return MEM[w];var c=window.caches?await caches.open("gramuz-tts-v1"):null,key="https://tts.local/"+ELEVEN_VOICE+"/"+encodeURIComponent(w),r=c?await c.match(key):null;
+ if(!r){r=await fetch("https://api.elevenlabs.io/v1/text-to-speech/"+ELEVEN_VOICE+"?output_format=mp3_44100_64",{method:"POST",headers:{"xi-api-key":ELEVEN_KEY,"Content-Type":"application/json"},body:JSON.stringify({text:w,model_id:ELEVEN_MODEL,language_code:"en"})});if(!r.ok)throw new Error(r.status);if(c)await c.put(key,r.clone())}
+ return MEM[w]=URL.createObjectURL(await r.blob())}
+async function say(w,btn){if(!ELEVEN_KEY)return sayBrowser(w);
+ try{if(AUD)AUD.pause();if(MEM[w]){AUD=new Audio(MEM[w]);AUD.play();return}
+  if(btn)btn.textContent="⏳";AUD=new Audio(await eleven(w));await AUD.play()}
+ catch(e){sayBrowser(w)}
+ if(btn)btn.textContent="🔊"}
+async function prefetch(L){for(var i=0;i<L.length;i++){try{await eleven(L[i][0])}catch(e){return}}}
 /* ====== FIREBASE SOZLAMASI (o‘zingizning config) ====== */
 var FBC={apiKey:"AIzaSyB3Svbp_jbxy_GbeJ5tvp50MKarDYFyi8k",authDomain:"grammatika-5885.firebaseapp.com",projectId:"grammatika-5885",storageBucket:"grammatika-5885.firebasestorage.app",messagingSenderId:"651427383778",appId:"1:651427383778:web:a91e29789e385f0bf1d1bb"};
 /* ====================================================== */
@@ -304,10 +317,10 @@ function lex(){V={};window.onbeforeunload=null;
 function soon(){alert("Bu unit hali qo‘shilmagan.")}
 function ustars(u){var d=Math.min(3,ME.att["zu_"+u]||0);return"★".repeat(d)+"☆".repeat(3-d)}
 function unit(u){var h='<div class="top"><button class="btn g" onclick="lex()">←</button><h1>Unit '+u+'</h1></div><div class="box"><div class="st">'+ustars(u)+'</div><small style="color:var(--mu)">Yulduz: testda kamida 70% to‘g‘ri javob uchun +1</small><div class="sec">🔤 So‘zlar</div>';
- W[u].forEach(function(w){h+='<div class="wd">'+(w[3]?'<span class="em">'+w[3]+'</span>':'')+'<div><b>'+w[0]+'</b> <small>'+w[1]+'</small> <button class="spk" data-w="'+w[0]+'" onclick="say(this.dataset.w)">🔊</button></div><span class="uz">'+w[2]+'</span></div>'});
- $("#app").innerHTML=h+'</div><p class="lock">⚠️ Mashq va testga kirgach, orqaga qaytish uchun kamida 1 ta savolga javob berish kerak.</p><div class="tabs"><button class="btn" onclick="vquiz(\'vm\','+u+')">✏️ So‘z → tarjima</button><button class="btn" onclick="vquiz(\'vt\','+u+')">🔁 Tarjima → so‘z</button><button class="btn" onclick="vquiz(\'vy\','+u+')">⌨️ Yozish</button><button class="btn" onclick="vquiz(\'vs\','+u+')">📝 Test</button></div>'}
+ W[u].forEach(function(w){h+='<div class="wd">'+(w[3]?'<span class="em">'+w[3]+'</span>':'')+'<div><b>'+w[0]+'</b> <small>'+w[1]+'</small> <button class="spk" data-w="'+w[0]+'" onclick="say(this.dataset.w,this)">🔊</button></div><span class="uz">'+w[2]+'</span></div>'});
+ $("#app").innerHTML=h+'</div><p class="lock">⚠️ Mashq va testga kirgach, orqaga qaytish uchun kamida 1 ta savolga javob berish kerak.</p><div class="tabs"><button class="btn" onclick="vquiz(\'vm\','+u+')">✏️ So‘z → tarjima</button><button class="btn" onclick="vquiz(\'vt\','+u+')">🔁 Tarjima → so‘z</button><button class="btn" onclick="vquiz(\'vy\','+u+')">⌨️ Yozish</button><button class="btn" onclick="vquiz(\'vs\','+u+')">📝 Test</button></div>';if(ELEVEN_KEY)prefetch(W[u])}
 function vq(u,w,ty){var L=W[u],key="W"+u+"_"+w[0]+"_"+ty,oth=sh(L.filter(function(x){return x!==w}));
- if(ty=="m")return mc(w[3]+" <b>"+w[0]+"</b>"+pos(w)+" <button class=\"spk\" data-w=\""+w[0]+"\" onclick=\"say(this.dataset.w)\">🔊</button> — o‘zbekchasi?",w[2],oth.slice(0,3).map(function(x){return x[2]}).concat([w[2]]),key);
+ if(ty=="m")return mc(w[3]+" <b>"+w[0]+"</b>"+pos(w)+" <button class=\"spk\" data-w=\""+w[0]+"\" onclick=\"say(this.dataset.w,this)\">🔊</button> — o‘zbekchasi?",w[2],oth.slice(0,3).map(function(x){return x[2]}).concat([w[2]]),key);
  if(ty=="t")return mc(w[3]+" <b>"+w[2]+"</b> — inglizchasi?",w[0],oth.slice(0,3).map(function(x){return x[0]}).concat([w[0]]),key);
  return{k:"txt",q:w[3]+" <b>"+w[2]+"</b>"+pos(w)+"<br>Inglizcha yozing ("+w[0].length+" harf, “"+w[0][0]+"…”)",a:w[0],key:K(key)}}
 function vquiz(kind,u){var L=sh(W[u]).slice(0,10),ty={vm:"m",vt:"t",vy:"y"};
@@ -342,6 +355,7 @@ function res(){var all=V.ok==V.Q.length;if(V.kind=="test"&&V.i>=0&&V.ok>=Math.ce
  save(true);window.onbeforeunload=null;
  $("#app").innerHTML='<div class="top"><h1>Natija</h1><span class="pill">⭐ '+fmt(ME.sc)+'</span></div><div class="box"><div class="big">'+(all?"🏆":V.ok>=V.Q.length/2?"👏":"💪")+'</div><div class="q" style="text-align:center">'+V.ok+' / '+V.Q.length+' to‘g‘ri</div><p style="text-align:center">Shu sessiyada: <b>'+(V.gain>0?"+":"")+fmt(V.gain)+'</b> ball</p></div><div class="tabs"><button class="btn" onclick="V.vu?vquiz(V.kind,V.vu):quiz(V.kind,V.i)">🔁 Qayta</button><button class="btn g" onclick="'+(V.vu?'unit('+V.vu+')':V.i>=0?'topic('+V.i+')':'home()')+'">← Orqaga</button></div>'}
 ["copy","cut","contextmenu","selectstart","dragstart"].forEach(function(e){document.addEventListener(e,function(ev){var x=ev.target&&ev.target.nodeType===3?ev.target.parentElement:ev.target;if(!(x&&x.closest&&x.closest("input")))ev.preventDefault()})});
+try{speechSynthesis.getVoices()}catch(e){}
 login();
 try{firebase.initializeApp(FBC);auth=firebase.auth();db=firebase.firestore();
  auth.onAuthStateChanged(async function(u){if(busy)return;if(!u)return login();try{if(await loadMe(u))home();else auth.signOut()}catch(e){login("Profilni o‘qib bo‘lmadi: "+(e.code||e.message))}})}
