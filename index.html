@@ -210,11 +210,18 @@ var WS={
 27:"actually:aslida|bite:tishlamoq|coast:qirg‘oq|deal:kelishuv|desert:cho‘l|earthquake:zilzila|effective:samarali|examine:tekshirmoq|false:yolg‘on|gift:sovg‘a|hunger:ochlik|imagine:tasavvur qilmoq|journey:sayohat|puzzle:jumboq|quite:ancha|rather:ancha; ko‘ra|specific:aniq|tour:ekskursiya|trip:safar|value:qiymat",
 28:"band:guruh; tasma|barely:zo‘rg‘a|boring:zerikarli|cancel:bekor qilmoq|driveway:hovli yo‘li|garbage:chiqindi|instrument:asbob; cholg‘u|list:ro‘yxat|magic:sehr|message:xabar|notice:sezmoq|own:o‘zining|predict:bashorat qilmoq|professor:professor|rush:shoshilmoq|schedule:jadval|share:ulashmoq|stage:sahna; bosqich|storm:bo‘ron|within:ichida",
 29:"advertise:reklama qilmoq|assign:topshirmoq|audience:tomoshabinlar|breakfast:nonushta|competition:musobaqa|cool:salqin|gain:qo‘lga kiritmoq|importance:ahamiyat|knowledge:bilim|major:asosiy|mean:anglatmoq|prefer:afzal ko‘rmoq|president:prezident|progress:taraqqiyot|respect:hurmat|rich:boy|skill:mahorat|somehow:qandaydir yo‘l bilan|strength:kuch|vote:ovoz bermoq",
-30:"above:tepasida|ahead:oldinda|amount:miqdor|belief:ishonch|center:markaz|common:umumiy; keng tarqalgan|cost:narx; turmoq|demonstrate:namoyish qilmoq|different:boshqacha|evidence:dalil|honesty:halollik|idiom:idioma|independent:mustaqil|inside:ichida|master:ustoz; o‘zlashtirmoq|memory:xotira|proper:to‘g‘ri, mos|scan:ko‘zdan kechirmoq|section:bo‘lim|surface:sirt"};
+30:"above:tepasida|ahead:oldinda|amount:miqdor|belief:ishonch|center:markaz|common:umumiy; keng tarqalgan|cost:narx; turmoq|demonstrate:namoyish qilmoq|different:boshqacha|evidence:dalil|honesty:halollik|idiom:idioma|independent:mustaqil|inside:ichida|master:ustoz; o‘zlashtirmoq|memory:xotira|proper:to‘g‘ri, mos|scan:ko‘zdan kechirmoq|section:bo‘lim|surface:sirt",
+L1:"warm:iliq|tall:baland bo‘yli, uzun|short:kalta|hot:issiq|cold:sovuq|long:uzun|sweet:shirin|poor:kambag‘al|rich:boy|high:yuqori|hard:qattiq; qiyin|soft:yumshoq|fast:tez|slow:sekin|bad:yomon|quick:tez, chaqqon|good:yaxshi|wide:keng",
+L2:"group:guruh|soon:tez orada|part:qism|also:shuningdek|want:xohlamoq|sentence:gap|adjective:sifat|nice:yoqimli, ajoyib|head:bosh|bright:yorqin|light:chiroq; yorug‘lik|pull:tortmoq|roof:tom|strange:g‘alati|ship:kema|ask:so‘ramoq|space:koinot; bo‘shliq|pass:o‘tmoq|excite:hayajonlantirmoq|it’s time to:vaqt bo‘ldi|awesome:ajoyib, a’lo",
+L3:"run:yugurmoq|read:o‘qimoq|walk:yurmoq|ride:minmoq|bite:tishlamoq|hang:osmoq|climb:tirmashib chiqmoq|throw:uloqtirmoq|punish:jazolamoq|organize:tashkil qilmoq|catch:ushlamoq|draw:chizmoq|paint:bo‘yamoq|see:ko‘rmoq|hear:eshitmoq|listen:tinglamoq, eshitmoq|hit:urmoq|cry:yig‘lamoq",
+L4:"examination:imtihon|exercise:mashq|receive:qabul qilmoq|twice:ikki marta|guest:mehmon|visit:tashrif buyurmoq|each:har bir|early:erta|useful:foydali|tonight:bugun kechasi|advice:maslahat|road:yo‘l",
+L5:"big:katta|small:kichik|old:eski; qari|new:yangi|young:yosh|happy:baxtli|sad:xafa|easy:oson|difficult:qiyin|clean:toza|write:yozmoq|speak:gapirmoq|sleep:uxlamoq|eat:yemoq|drink:ichmoq",
+L6:"buy:sotib olmoq|sell:sotmoq|open:ochmoq|close:yopmoq|finish:tugatmoq|friend:do‘st|family:oila|school:maktab|teacher:o‘qituvchi|city:shahar|street:ko‘cha|morning:ertalab|evening:kechqurun|yesterday:kecha|tomorrow:ertaga"};
+var LT={L1:"Sifatlar",L2:"Aralash so‘zlar",L3:"Fe’llar",L4:"Kundalik so‘zlar",L5:"Qo‘shimcha 1",L6:"Qo‘shimcha 2"};
 for(var wu in WS)W[wu]=WS[wu].split("|").map(function(s){var i=s.indexOf(":");return[s.slice(0,i),"",s.slice(i+1),""]});
 function pos(w){return w[1]?" <small>("+w[1]+")</small>":""}
 /* ====== ELEVENLABS OVOZI: kalitni shu yerga qo‘ying (pastdagi tushuntirishga qarang) ====== */
-var ELEVEN_KEY="sk_4bc92570ffa14cbdda03a4f42a8b770508f78fe792e0c35a",ELEVEN_VOICE="cfWx14ZbaEUT4BjIA5tH",ELEVEN_MODEL="eleven_flash_v2_5";
+var ELEVEN_KEY="",ELEVEN_VOICE="cfWx14ZbaEUT4BjIA5tH",ELEVEN_MODEL="eleven_flash_v2_5";
 /* ======================================================================================= */
 var AUD=null,MEM={};
 function sayBrowser(w){try{var s=window.speechSynthesis;if(!s)return;var u=new SpeechSynthesisUtterance(w);u.lang="en-US";u.rate=0.85;var v=s.getVoices().filter(function(x){return /^en[-_](US|GB)/i.test(x.lang)}),l=v.filter(function(x){return x.localService}),q=l.length?l:v;if(q.length)u.voice=q[0];if(s.speaking||s.pending)s.cancel();s.speak(u)}catch(e){}}
@@ -265,7 +272,7 @@ async function lbGet(){var s=await db.collection("players").orderBy("sc","desc")
 function home(){V={};window.onbeforeunload=null;var L=lvl();
  var h='<div class="top"><span class="lgs">'+LOGO+'</span><h1>'+esc(ME.name)+'</h1><span class="pill">⭐ '+fmt(ME.sc)+'</span><span class="pill" id="rk">🏆 #'+(ME.rank||"–")+'</span></div>'+
  '<div class="hero"><small>Daraja '+L.n+' / 10</small><br><b>'+L.ic+' '+L.name+'</b><div class="bar"><i style="width:'+L.pct+'%"></i></div><small>'+(L.nx?fmt(L.nx[1]-ME.sc)+' ball → '+L.nx[2]+' '+L.nx[0]:'Eng yuqori daraja!')+'</small></div>'+
- '<div class="tabs"><button class="btn" onclick="quiz(\'test\',-1)">🎯 Umumiy test</button><button class="btn g" onclick="board()">🏆 Reyting</button></div><button class="btn g" style="width:100%;margin-top:10px" onclick="lex()">📚 4000 Essential English Words 1</button><div class="grid" style="margin-top:14px">';
+ '<div class="tabs"><button class="btn" onclick="quiz(\'test\',-1)">🎯 Umumiy test</button><button class="btn g" onclick="board()">🏆 Reyting</button></div><button class="btn g" style="width:100%;margin-top:10px" onclick="lex()">📚 4000 Essential English Words 1</button><button class="btn g" style="width:100%;margin-top:10px" onclick="lugat()">📖 Lug‘at</button><div class="grid" style="margin-top:14px">';
  T.forEach(function(t,i){h+='<button class="card" style="animation-delay:'+i*40+'ms" onclick="topic('+i+')"><b>'+t.n+'</b><small>'+t.u+'</small><span class="st">'+stars(i)+'</span></button>'});
  $("#app").innerHTML=h+'</div><p style="text-align:center;margin-top:22px"><button class="btn g" onclick="out()">Chiqish</button></p>';
  lbGet().then(function(){var r=$("#rk");if(r)r.textContent="🏆 #"+(ME.rank||"–")}).catch(function(){})}
@@ -316,17 +323,25 @@ function lex(){V={};window.onbeforeunload=null;
  $("#app").innerHTML=h+'</div>'}
 function soon(){alert("Bu unit hali qo‘shilmagan.")}
 function ustars(u){var d=Math.min(3,ME.att["zu_"+u]||0);return"★".repeat(d)+"☆".repeat(3-d)}
-function unit(u){var h='<div class="top"><button class="btn g" onclick="lex()">←</button><h1>Unit '+u+'</h1></div><div class="box"><div class="st">'+ustars(u)+'</div><small style="color:var(--mu)">Yulduz: testda kamida 70% to‘g‘ri javob uchun +1</small><div class="sec">🔤 So‘zlar</div>';
+function unit(u){var h='<div class="top"><button class="btn g" onclick="'+(isNaN(u)?'lugat()':'lex()')+'">←</button><h1>'+(isNaN(u)?LT[u]:'Unit '+u)+'</h1></div><div class="box"><div class="st">'+ustars(u)+'</div><small style="color:var(--mu)">Yulduz: testda kamida 70% to‘g‘ri javob uchun +1</small><div class="sec">🔤 So‘zlar</div>';
  W[u].forEach(function(w){h+='<div class="wd">'+(w[3]?'<span class="em">'+w[3]+'</span>':'')+'<div><b>'+w[0]+'</b> <small>'+w[1]+'</small> <button class="spk" data-w="'+w[0]+'" onclick="say(this.dataset.w,this)">🔊</button></div><span class="uz">'+w[2]+'</span></div>'});
- $("#app").innerHTML=h+'</div><p class="lock">⚠️ Mashq va testga kirgach, orqaga qaytish uchun kamida 1 ta savolga javob berish kerak.</p><div class="tabs"><button class="btn" onclick="vquiz(\'vm\','+u+')">✏️ So‘z → tarjima</button><button class="btn" onclick="vquiz(\'vt\','+u+')">🔁 Tarjima → so‘z</button><button class="btn" onclick="vquiz(\'vy\','+u+')">⌨️ Yozish</button><button class="btn" onclick="vquiz(\'vs\','+u+')">📝 Test</button></div>';if(ELEVEN_KEY)prefetch(W[u])}
-function vq(u,w,ty){var L=W[u],key="W"+u+"_"+w[0]+"_"+ty,oth=sh(L.filter(function(x){return x!==w}));
- if(ty=="m")return mc(w[3]+" <b>"+w[0]+"</b>"+pos(w)+" <button class=\"spk\" data-w=\""+w[0]+"\" onclick=\"say(this.dataset.w,this)\">🔊</button> — o‘zbekchasi?",w[2],oth.slice(0,3).map(function(x){return x[2]}).concat([w[2]]),key);
- if(ty=="t")return mc(w[3]+" <b>"+w[2]+"</b> — inglizchasi?",w[0],oth.slice(0,3).map(function(x){return x[0]}).concat([w[0]]),key);
- return{k:"txt",q:w[3]+" <b>"+w[2]+"</b>"+pos(w)+"<br>Inglizcha yozing ("+w[0].length+" harf, “"+w[0][0]+"…”)",a:w[0],key:K(key)}}
+ $("#app").innerHTML=h+'</div><p class="lock">⚠️ Mashq va testga kirgach, orqaga qaytish uchun kamida 1 ta savolga javob berish kerak.</p><div class="tabs"><button class="btn" onclick="vquiz(\'vm\',\''+u+'\')">✏️ So‘z → tarjima</button><button class="btn" onclick="vquiz(\'vt\',\''+u+'\')">🔁 Tarjima → so‘z</button><button class="btn" onclick="vquiz(\'vy\',\''+u+'\')">⌨️ Yozish</button><button class="btn" onclick="vquiz(\'vs\',\''+u+'\')">📝 Test</button></div>';if(ELEVEN_KEY)prefetch(W[u])}
+function lugat(){V={};window.onbeforeunload=null;
+ var h='<div class="top"><button class="btn g" onclick="home()">←</button><h1>📖 Lug‘at</h1></div><div class="grid">';
+ Object.keys(LT).forEach(function(k,i){h+='<button class="card" style="animation-delay:'+i*40+'ms" onclick="unit(\''+k+'\')"><b>'+LT[k]+'</b><small>'+W[k].length+' ta so‘z · '+(i<4?'daftardan':'qo‘shimcha')+'</small><span class="st">'+ustars(k)+'</span></button>'});
+ $("#app").innerHTML=h+'</div>'}
+function tok(s){return s.split(/[,;]\s*/)}
+function same(a,b){var y=tok(b[2]);return tok(a[2]).some(function(x){return y.indexOf(x)>-1})}
+function pick3(a,f){var r=[];a.forEach(function(x){var v=f(x);if(r.length<3&&r.indexOf(v)<0)r.push(v)});return r}
+function norm(s){return s.trim().toLowerCase().replace(/[’‘`]/g,"'")}
+function vq(u,w,ty){var L=W[u],key="W"+u+"_"+w[0]+"_"+ty,eq=L.filter(function(x){return same(x,w)}),oth=sh(L.filter(function(x){return !same(x,w)}));
+ if(ty=="m")return mc(w[3]+" <b>"+w[0]+"</b>"+pos(w)+" <button class=\"spk\" data-w=\""+w[0]+"\" onclick=\"say(this.dataset.w,this)\">🔊</button> — o‘zbekchasi?",w[2],pick3(oth,function(x){return x[2]}).concat([w[2]]),key);
+ if(ty=="t")return mc(w[3]+" <b>"+w[2]+"</b> — inglizchasi?",eq.map(function(x){return x[0]}),pick3(oth,function(x){return x[0]}).concat([w[0]]),key);
+ return{k:"txt",q:w[3]+" <b>"+w[2]+"</b>"+pos(w)+"<br>Inglizcha yozing ("+w[0].length+" harf, “"+w[0][0]+"…”)",a:w[0],alt:eq.map(function(x){return x[0]}),key:K(key)}}
 function vquiz(kind,u){var L=sh(W[u]).slice(0,10),ty={vm:"m",vt:"t",vy:"y"};
  V={kind:kind,vu:u,i:-2,Q:L.map(function(w,i){return vq(u,w,ty[kind]||["m","t","y"][i%3])}),x:0,ans:0,ok:0,gain:0,sel:[],done:false};
  window.onbeforeunload=function(e){if(V.ans<1){e.preventDefault();return""}};qs()}
-function chkt(){var q=V.Q[V.x],e=$("#ti");if(V.done||!e||!e.value.trim())return;e.disabled=true;fin(e.value.trim().toLowerCase()==q.a.toLowerCase(),q.a)}
+function chkt(){var q=V.Q[V.x],e=$("#ti");if(V.done||!e||!e.value.trim())return;e.disabled=true;fin((q.alt||[q.a]).some(function(x){return norm(x)==norm(e.value)}),q.a)}
 function quiz(kind,i){V={kind:kind,i:i,Q:build(kind,i),x:0,ans:0,ok:0,gain:0,sel:[],done:false};
  window.onbeforeunload=function(e){if(V.ans<1){e.preventDefault();return""}};qs()}
 function back(){if(V.ans<1)return;window.onbeforeunload=null;V.vu?unit(V.vu):V.i>=0?topic(V.i):home()}
@@ -353,7 +368,7 @@ function nx(){V.done=false;V.x++;if(V.x>=V.Q.length)return res();qs();unlock()}
 function res(){var all=V.ok==V.Q.length;if(V.kind=="test"&&V.i>=0&&V.ok>=Math.ceil(V.Q.length*0.7))ME.att["z_"+K(T[V.i].n)]=Math.min(T[V.i].m,(ME.att["z_"+K(T[V.i].n)]||0)+1);
  if(V.kind=="vs"&&V.ok>=Math.ceil(V.Q.length*0.7))ME.att["zu_"+V.vu]=Math.min(3,(ME.att["zu_"+V.vu]||0)+1);
  save(true);window.onbeforeunload=null;
- $("#app").innerHTML='<div class="top"><h1>Natija</h1><span class="pill">⭐ '+fmt(ME.sc)+'</span></div><div class="box"><div class="big">'+(all?"🏆":V.ok>=V.Q.length/2?"👏":"💪")+'</div><div class="q" style="text-align:center">'+V.ok+' / '+V.Q.length+' to‘g‘ri</div><p style="text-align:center">Shu sessiyada: <b>'+(V.gain>0?"+":"")+fmt(V.gain)+'</b> ball</p></div><div class="tabs"><button class="btn" onclick="V.vu?vquiz(V.kind,V.vu):quiz(V.kind,V.i)">🔁 Qayta</button><button class="btn g" onclick="'+(V.vu?'unit('+V.vu+')':V.i>=0?'topic('+V.i+')':'home()')+'">← Orqaga</button></div>'}
+ $("#app").innerHTML='<div class="top"><h1>Natija</h1><span class="pill">⭐ '+fmt(ME.sc)+'</span></div><div class="box"><div class="big">'+(all?"🏆":V.ok>=V.Q.length/2?"👏":"💪")+'</div><div class="q" style="text-align:center">'+V.ok+' / '+V.Q.length+' to‘g‘ri</div><p style="text-align:center">Shu sessiyada: <b>'+(V.gain>0?"+":"")+fmt(V.gain)+'</b> ball</p></div><div class="tabs"><button class="btn" onclick="V.vu?vquiz(V.kind,V.vu):quiz(V.kind,V.i)">🔁 Qayta</button><button class="btn g" onclick="'+(V.vu?'unit(\''+V.vu+'\')':V.i>=0?'topic('+V.i+')':'home()')+'">← Orqaga</button></div>'}
 ["copy","cut","contextmenu","selectstart","dragstart"].forEach(function(e){document.addEventListener(e,function(ev){var x=ev.target&&ev.target.nodeType===3?ev.target.parentElement:ev.target;if(!(x&&x.closest&&x.closest("input")))ev.preventDefault()})});
 try{speechSynthesis.getVoices()}catch(e){}
 login();
