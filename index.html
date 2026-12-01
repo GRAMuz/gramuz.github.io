@@ -79,6 +79,8 @@ div.f2{display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed var(--bd);fo
 .tl{color:var(--ac2)}.gt{color:var(--mu);font-size:12px;font-style:normal}
 .wd{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--bd)}.wd:last-child{border:0}.em{font-size:26px;width:36px;text-align:center}.wd div{min-width:0}.wd small{color:var(--mu)}.wd .uz{margin-left:auto;text-align:right;color:var(--ac2);font-weight:700;font-size:14px}
 .rl{padding:5px 0;font-size:14px;border-bottom:1px dashed var(--bd)}.rl:last-child{border:0}.rl b{color:var(--ac)}.spk{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:3px 9px;font-size:16px;margin-left:4px;vertical-align:middle}
+.grp{margin-bottom:30px}
+.gb{margin-bottom:38px}.sm .btn{padding:10px 6px;font-size:13px}.cs{font-weight:800;color:var(--ac)}.fo{color:var(--mu);font-weight:600}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -219,6 +221,24 @@ L5:"big:katta|small:kichik|old:eski; qari|new:yangi|young:yosh|happy:baxtli|sad:
 L6:"buy:sotib olmoq|sell:sotmoq|open:ochmoq|close:yopmoq|finish:tugatmoq|friend:do‘st|family:oila|school:maktab|teacher:o‘qituvchi|city:shahar|street:ko‘cha|morning:ertalab|evening:kechqurun|yesterday:kecha|tomorrow:ertaga"};
 var LT={L1:"Sifatlar",L2:"Aralash so‘zlar",L3:"Fe’llar",L4:"Kundalik so‘zlar",L5:"Qo‘shimcha 1",L6:"Qo‘shimcha 2"};
 for(var wu in WS)W[wu]=WS[wu].split("|").map(function(s){var i=s.indexOf(":");return[s.slice(0,i),"",s.slice(i+1),""]});
+(function(){var a=[];["L1","L2","L3","L4","L5","L6"].forEach(function(k){a=a.concat(W[k]);delete W[k]});LT={};for(var i=0;i*20<a.length;i++){var k="L"+(i+1);W[k]=a.slice(i*20,i*20+20);LT[k]=(i*20+1)+"–"+Math.min(a.length,i*20+20)+" so‘zlar"}})();
+var GS={
+"Present Simple":{g:[["My brother plays football every Sunday.","My brother doesn’t play football every Sunday.","Does your brother play football every Sunday?"],["Water boils at one hundred degrees.","Water doesn’t boil at fifty degrees.","Does water boil at one hundred degrees?"],["The bus leaves at eight o’clock.","The bus doesn’t leave at nine o’clock.","Does the bus leave at eight o’clock?"]],r:["She works in a hospital.","We don’t watch TV in the morning.","Do they speak English at home?","He usually goes to bed at ten.","The sun rises in the east.","Does she live near the school?"]},
+"Present Continuous":{g:[["She is reading a book now.","She isn’t reading a book now.","Is she reading a book now?"],["I am learning English these days.","I am not learning French these days.","Are you learning English these days?"],["It is getting colder.","It isn’t getting colder.","Is it getting colder?"]],r:["They are playing in the garden.","He is not listening to me.","Are the children sleeping now?","I am cooking dinner at the moment.","The baby is crying.","Is it raining now?"]},
+"Present Simple va Present Continuous farqi":{g:[["My sister cleans the room every day.","My sister doesn’t clean the room every day.","Does your sister clean the room every day?"],["My sister is cleaning the room now.","My sister isn’t cleaning the room now.","Is your sister cleaning the room now?"]],r:["They often visit us on Sundays.","They are visiting us now.","I don’t drink tea at night.","I am not drinking tea now.","Do you work every day?","Are you working now?"]},
+"Past Simple":{g:[["I visited my aunt yesterday.","I didn’t visit my aunt yesterday.","Did you visit your aunt yesterday?"],["He got up and had breakfast.","He didn’t get up and have breakfast.","Did he get up and have breakfast?"],["I used to play chess.","I didn’t use to play chess.","Did you use to play chess?"]],r:["She bought a new phone yesterday.","They didn’t come to the party.","Did he call you last night?","We watched a film two days ago.","I didn’t see him last week.","Did they go to school yesterday?"]},
+"Going to":{g:[["We are going to travel to Samarkand.","We aren’t going to travel to Samarkand.","Are you going to travel to Samarkand?"]],r:["He is going to study tonight.","They aren’t going to play football.","Is she going to cook dinner?","I am going to call my friend.","We are not going to wait.","Are they going to win the game?"]},
+"Future Simple":{g:[["I will call you tomorrow.","I won’t call you tomorrow.","Will you call me tomorrow?"],["Tom will probably win the game.","Tom won’t win the game.","Will Tom win the game?"]],r:["I shall see you tomorrow.","They will visit us next week.","She won’t come to school.","Will it rain tomorrow?","We will help you.","I believe he will succeed."]},
+"Past Continuous":{g:[["I was cooking dinner at six o’clock.","I wasn’t cooking dinner at six o’clock.","Were you cooking dinner at six o’clock?"],["She was reading all day.","She wasn’t reading all day.","Was she reading all day?"],["I was sleeping when you called.","I wasn’t sleeping when you called.","Were you sleeping when I called?"]],r:["They were playing football at five.","He was not working at that time.","Was it raining when you left?","She was cooking while he was reading.","We were walking in the park all evening.","Were they waiting for the bus?"]},
+"Present Perfect Simple":{g:[["I have lost my keys.","I haven’t lost my keys.","Have you lost your keys?"],["The teacher has just arrived.","The teacher hasn’t arrived yet.","Has the teacher arrived yet?"],["It is the first time I have seen the sea.","It isn’t the first time I have seen the sea.","Is it the first time you have seen the sea?"],["I have never been to Paris.","I haven’t been to Paris yet.","Have you ever been to Paris?"]],r:["She has finished her homework.","We haven’t eaten yet.","Have they come already?","He has just left.","I have not seen that film.","Has your father returned from work?"]},
+"Future Continuous":{g:[["I will be sleeping at ten.","I won’t be sleeping at ten.","Will you be sleeping at ten?"],["We will be flying to Dubai at this time tomorrow.","We won’t be flying to Dubai at this time tomorrow.","Will you be flying to Dubai at this time tomorrow?"]],r:["They will be waiting for us.","She won’t be studying tomorrow evening.","Will he be working at nine?","I will be traveling next week.","We won’t be sleeping at midnight.","Will you be watching TV at eight?"]},
+"Present Perfect Continuous":{g:[["I have been studying for two hours.","I haven’t been studying for two hours.","Have you been studying for two hours?"],["She is tired because she has been working.","She isn’t tired because she hasn’t been working.","Is she tired because she has been working?"]],r:["He has been waiting since morning.","They haven’t been playing long.","Has it been raining all day?","We have been living here for five years.","I haven’t been sleeping well.","Has she been reading since noon?"]},
+"How long":{k:[2,2,2],g:[["How long has your brother been ill?","How long have you known your teacher?","How long have they been busy?"],["How long have you been learning English?","How long has he been running?","How long have they been writing?"]],r:["How long have you lived here?","How long has she been happy?","How long have you been waiting?","How long has he been sleeping?","How long have they been playing?","How long have you been angry?"]},
+"Past Perfect Simple":{g:[["She had left before I arrived.","She hadn’t left before I arrived.","Had she left before you arrived?"],["He had hardly sat down when the bell rang.","He hadn’t sat down when the bell rang.","Had he sat down when the bell rang?"]],r:["They had finished before noon.","We hadn’t eaten when he came.","Had you seen the film before?","He went out after he had eaten.","I hadn’t met her before that day.","Had the train left by the time we arrived?"]},
+"Future Perfect Simple":{g:[["I will have finished my work by Friday.","I won’t have finished my work by Friday.","Will you have finished your work by Friday?"]],r:["She will have left by nine.","They won’t have arrived by noon.","Will he have written the letter by tomorrow?","We will have eaten by then.","He won’t have come by six.","Will it have stopped raining by evening?"]},
+"Past Perfect Continuous":{g:[["He had been working for two hours before she came.","He hadn’t been working for two hours before she came.","Had he been working for two hours before she came?"],["She was tired because she had been running.","She wasn’t tired because she hadn’t been running.","Was she tired because she had been running?"]],r:["They had been waiting for an hour.","I hadn’t been sleeping before you called.","Had you been working all day?","We had been walking since morning.","He hadn’t been studying for long.","Had it been raining before we went out?"]},
+"Future Perfect Continuous":{g:[["By June he will have been working here for five years.","By June he won’t have been working here for five years.","Will he have been working here for five years by June?"]],r:["She will have been waiting for two hours.","They won’t have been sleeping long.","Will you have been living here for a year by May?","I will have been studying for three hours by noon.","We won’t have been traveling for a week.","Will he have been working here since morning?"]}};
+var ALLW=[].concat(W.L1,W.L2,W.L3,W.L4,W.L5,W.L6);for(var gi=0;gi*20<ALLW.length;gi++)W["G"+(gi+1)]=ALLW.slice(gi*20,gi*20+20);
 function pos(w){return w[1]?" <small>("+w[1]+")</small>":""}
 /* ====== ELEVENLABS OVOZI: kalitni shu yerga qo‘ying (pastdagi tushuntirishga qarang) ====== */
 var ELEVEN_KEY="",ELEVEN_VOICE="cfWx14ZbaEUT4BjIA5tH",ELEVEN_MODEL="eleven_flash_v2_5";
@@ -304,7 +324,15 @@ function qpool(i){var t=T[i],P=[],id=K(t.n);
  t.e.forEach(function(e,k){P.push(mc(fm(e[0])+e[1],e[2],e[3],"M"+id+"_"+k))});
  t.x.forEach(function(s,k){P.push(mc("“"+s+"” — qaysi zamon?",tz(t,k),tn(tz(t,k)),"G"+id+"_"+k))});
  if(!t.nf)t.f.forEach(function(f,k){P.push(mc("“"+f+"” — qaysi zamonning "+FM[fk(t,k)][2]+" gap formulasi?",tz(t,k),tn(tz(t,k)),"F"+id+"_"+k))});return P}
-function ords(i){var t=T[i],id=K(t.n);return t.x.map(function(s,k){return{k:"ord",q:fm(fk(t,k))+"So‘zlarni to‘g‘ri tartibda joylang",a:s,w:sh(s.split(" ")),key:K("T"+id+"_"+k)}})}
+function sform(s){return /\?$/.test(s)?2:/(n’t|\bnot\b)/.test(s)?1:0}
+function hk(s){var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return(h>>>0).toString(36)}
+function ordq(t,s,f,pre,post){return{k:"ord",q:(pre||"")+fm(f)+"So‘zlarni to‘g‘ri tartibda joylang"+(post||""),a:s,w:sh(s.split(" ")),key:K("S"+K(t.n)+"_"+hk(s))}}
+function cshort(t,k){var s=t.c[k][0].split(/<br>|[:(]/)[0].trim();return s.length>70?s.slice(0,67)+"…":s}
+function fh(t,c,j){var f=t.k?(t.n=="How long"?t.f[c]:t.f[j*2+c]):t.f[j];return f?'<br><small class="fo">Formula: '+f+'</small>':''}
+function mashqQ(i){var t=T[i],G=GS[t.n],Q=[];G.g.forEach(function(tr,c){tr.forEach(function(s,j){var f=G.k?G.k[j]:j;Q.push(ordq(t,s,f,'<span class="cs">'+"①②③④"[c]+" holat — "+cshort(t,c)+'</span><br>',fh(t,c,j)))})});return Q}
+function pool(i){var t=T[i],G=GS[t.n],P=[],seen={};t.x.forEach(function(s,k){P.push([s,fk(t,k)])});G.g.forEach(function(tr){tr.forEach(function(s,j){P.push([s,G.k?G.k[j]:j])})});G.r.forEach(function(s){P.push([s,sform(s)])});
+ return P.filter(function(p){if(seen[p[0]])return false;seen[p[0]]=1;return true})}
+function ords(i){var t=T[i];return sh(pool(i)).map(function(p){return ordq(t,p[0],p[1])})}
 function sigQ(i,w){var ok=[],uz="";
  T.forEach(function(t){t.s.forEach(function(x){if(x[0]===w&&!uz)uz=x[1]});
   if(t.p){var z=t.sz&&t.sz[w];if(z)z.forEach(function(n){if(ok.indexOf(n)<0)ok.push(n)})}
@@ -312,24 +340,28 @@ function sigQ(i,w){var ok=[],uz="";
  var no=sh(T.filter(function(t){return !t.p&&ok.indexOf(t.n)<0}).map(function(t){return t.n})).slice(0,3);
  return mc("“"+w+"” ("+uz+") — qaysi zamonning signal so‘zi?",ok,[ok[0]].concat(no),"S"+K(T[i].n)+"_"+w)}
 function build(kind,i){var t=i>=0?T[i]:null;
- if(kind=="mashq")return sh(qpool(i)).slice(0,10);
- if(kind=="tartib")return sh(ords(i));
+ if(kind=="mashq")return mashqQ(i);
+ if(kind=="tartib")return ords(i).slice(0,10);
  if(kind=="signal")return sh(t.s).slice(0,6).map(function(x){return sigQ(i,x[0])});
- if(i>=0)return sh(qpool(i).concat(ords(i),hasSig(t)?sh(t.s).slice(0,3).map(function(x){return sigQ(i,x[0])}):[])).slice(0,10);
- var A=[];T.forEach(function(u,x){A=A.concat(qpool(x),ords(x));if(hasSig(u))A.push(sigQ(x,sh(u.s)[0][0]))});return sh(A).slice(0,12)}
+ if(i>=0)return sh(qpool(i).concat(ords(i).slice(0,3),hasSig(t)?sh(t.s).slice(0,3).map(function(x){return sigQ(i,x[0])}):[])).slice(0,10);
+ var A=[];T.forEach(function(u,x){A=A.concat(qpool(x),ords(x).slice(0,2));if(hasSig(u))A.push(sigQ(x,sh(u.s)[0][0]))});return sh(A).slice(0,12)}
 function lex(){V={};window.onbeforeunload=null;
  var h='<div class="top"><button class="btn g" onclick="home()">←</button><h1>📚 4000 Essential Words 1</h1></div><div class="grid">';
  for(var u=1;u<=30;u++){var has=!!W[u];h+='<button class="card" style="animation-delay:'+u*25+'ms'+(has?'':';filter:grayscale(1);opacity:.7')+'" onclick="'+(has?'unit('+u+')':'soon()')+'"><b>Unit '+u+'</b><small>'+(has?W[u].length+' ta so‘z':'🔒 tez orada')+'</small>'+(has?'<span class="st">'+ustars(u)+'</span>':'')+'</button>'}
  $("#app").innerHTML=h+'</div>'}
 function soon(){alert("Bu unit hali qo‘shilmagan.")}
 function ustars(u){var d=Math.min(3,ME.att["zu_"+u]||0);return"★".repeat(d)+"☆".repeat(3-d)}
-function unit(u){var h='<div class="top"><button class="btn g" onclick="'+(isNaN(u)?'lugat()':'lex()')+'">←</button><h1>'+(isNaN(u)?LT[u]:'Unit '+u)+'</h1></div><div class="box"><div class="st">'+ustars(u)+'</div><small style="color:var(--mu)">Yulduz: testda kamida 70% to‘g‘ri javob uchun +1</small><div class="sec">🔤 So‘zlar</div>';
+function unit(u){if(isNaN(u))return lugat();var h='<div class="top"><button class="btn g" onclick="'+(isNaN(u)?'lugat()':'lex()')+'">←</button><h1>'+(isNaN(u)?LT[u]:'Unit '+u)+'</h1></div><div class="box"><div class="st">'+ustars(u)+'</div><small style="color:var(--mu)">Yulduz: testda kamida 70% to‘g‘ri javob uchun +1</small><div class="sec">🔤 So‘zlar</div>';
  W[u].forEach(function(w){h+='<div class="wd">'+(w[3]?'<span class="em">'+w[3]+'</span>':'')+'<div><b>'+w[0]+'</b> <small>'+w[1]+'</small> <button class="spk" data-w="'+w[0]+'" onclick="say(this.dataset.w,this)">🔊</button></div><span class="uz">'+w[2]+'</span></div>'});
  $("#app").innerHTML=h+'</div><p class="lock">⚠️ Mashq va testga kirgach, orqaga qaytish uchun kamida 1 ta savolga javob berish kerak.</p><div class="tabs"><button class="btn" onclick="vquiz(\'vm\',\''+u+'\')">✏️ So‘z → tarjima</button><button class="btn" onclick="vquiz(\'vt\',\''+u+'\')">🔁 Tarjima → so‘z</button><button class="btn" onclick="vquiz(\'vy\',\''+u+'\')">⌨️ Yozish</button><button class="btn" onclick="vquiz(\'vs\',\''+u+'\')">📝 Test</button></div>';if(ELEVEN_KEY)prefetch(W[u])}
+function wrow(w){return'<div class="wd">'+(w[3]?'<span class="em">'+w[3]+'</span>':'')+'<div><b>'+w[0]+'</b> <button class="spk" data-w="'+w[0]+'" onclick="say(this.dataset.w,this)">🔊</button></div><span class="uz">'+w[2]+'</span></div>'}
+function wrow(w){return'<div class="wd">'+(w[3]?'<span class="em">'+w[3]+'</span>':'')+'<div><b>'+w[0]+'</b> <small>'+w[1]+'</small> <button class="spk" data-w="'+w[0]+'" onclick="say(this.dataset.w,this)">🔊</button></div><span class="uz">'+w[2]+'</span></div>'}
 function lugat(){V={};window.onbeforeunload=null;
- var h='<div class="top"><button class="btn g" onclick="home()">←</button><h1>📖 Lug‘at</h1></div><div class="grid">';
- Object.keys(LT).forEach(function(k,i){h+='<button class="card" style="animation-delay:'+i*40+'ms" onclick="unit(\''+k+'\')"><b>'+LT[k]+'</b><small>'+W[k].length+' ta so‘z · '+(i<4?'daftardan':'qo‘shimcha')+'</small><span class="st">'+ustars(k)+'</span></button>'});
- $("#app").innerHTML=h+'</div>'}
+ var h='<div class="top"><button class="btn g" onclick="home()">←</button><h1>📖 Lug‘at</h1><span class="pill">'+ALLW.length+' ta so‘z</span></div>',n=0;
+ Object.keys(W).filter(function(k){return k[0]=="G"}).forEach(function(g){var L=W[g];h+='<div class="box gb"><div class="sec">'+(n+1)+'–'+(n+L.length)+' <span class="st" style="float:right">'+ustars(g)+'</span></div>';n+=L.length;
+  L.forEach(function(w){h+=wrow(w)});
+  h+='<div class="tabs sm" style="margin-top:12px"><button class="btn" onclick="vquiz(\'vm\',\''+g+'\')">✏️ So‘z → tarjima</button><button class="btn" onclick="vquiz(\'vt\',\''+g+'\')">🔁 Tarjima → so‘z</button><button class="btn" onclick="vquiz(\'vy\',\''+g+'\')">⌨️ Yozish</button><button class="btn" onclick="vquiz(\'vs\',\''+g+'\')">📝 Test</button></div></div>'});
+ $("#app").innerHTML=h}
 function tok(s){return s.split(/[,;]\s*/)}
 function same(a,b){var y=tok(b[2]);return tok(a[2]).some(function(x){return y.indexOf(x)>-1})}
 function pick3(a,f){var r=[];a.forEach(function(x){var v=f(x);if(r.length<3&&r.indexOf(v)<0)r.push(v)});return r}
@@ -344,7 +376,7 @@ function vquiz(kind,u){var L=sh(W[u]).slice(0,10),ty={vm:"m",vt:"t",vy:"y"};
 function chkt(){var q=V.Q[V.x],e=$("#ti");if(V.done||!e||!e.value.trim())return;e.disabled=true;fin((q.alt||[q.a]).some(function(x){return norm(x)==norm(e.value)}),q.a)}
 function quiz(kind,i){V={kind:kind,i:i,Q:build(kind,i),x:0,ans:0,ok:0,gain:0,sel:[],done:false};
  window.onbeforeunload=function(e){if(V.ans<1){e.preventDefault();return""}};qs()}
-function back(){if(V.ans<1)return;window.onbeforeunload=null;V.vu?unit(V.vu):V.i>=0?topic(V.i):home()}
+function back(){if(V.ans<1)return;window.onbeforeunload=null;V.vu?(isNaN(V.vu)?lugat():unit(V.vu)):V.i>=0?topic(V.i):home()}
 function unlock(){var b=document.querySelector(".top .btn");if(b)b.disabled=false;var l=document.querySelector(".lock");if(l)l.remove()}
 function qs(){var q=V.Q[V.x],p=Math.round(V.x/V.Q.length*100),lock=V.ans<1;
  var h='<div class="top"><button class="btn g" '+(lock?'disabled':'')+' onclick="back()">←</button><h1>'+({mashq:"✏️ Mashq",tartib:"🔀 Tartib",signal:"🚦 Signal words",test:"📝 Test",vm:"✏️ So‘z → tarjima",vt:"🔁 Tarjima → so‘z",vy:"⌨️ Yozish",vs:"📝 Test"})[V.kind]+'</h1><span class="pill" id="gp">'+(V.gain>0?"+":"")+fmt(V.gain)+'</span></div><div class="pg"><i style="width:'+p+'%"></i></div><div class="box"><div class="q">'+q.q+'</div>';
@@ -368,7 +400,7 @@ function nx(){V.done=false;V.x++;if(V.x>=V.Q.length)return res();qs();unlock()}
 function res(){var all=V.ok==V.Q.length;if(V.kind=="test"&&V.i>=0&&V.ok>=Math.ceil(V.Q.length*0.7))ME.att["z_"+K(T[V.i].n)]=Math.min(T[V.i].m,(ME.att["z_"+K(T[V.i].n)]||0)+1);
  if(V.kind=="vs"&&V.ok>=Math.ceil(V.Q.length*0.7))ME.att["zu_"+V.vu]=Math.min(3,(ME.att["zu_"+V.vu]||0)+1);
  save(true);window.onbeforeunload=null;
- $("#app").innerHTML='<div class="top"><h1>Natija</h1><span class="pill">⭐ '+fmt(ME.sc)+'</span></div><div class="box"><div class="big">'+(all?"🏆":V.ok>=V.Q.length/2?"👏":"💪")+'</div><div class="q" style="text-align:center">'+V.ok+' / '+V.Q.length+' to‘g‘ri</div><p style="text-align:center">Shu sessiyada: <b>'+(V.gain>0?"+":"")+fmt(V.gain)+'</b> ball</p></div><div class="tabs"><button class="btn" onclick="V.vu?vquiz(V.kind,V.vu):quiz(V.kind,V.i)">🔁 Qayta</button><button class="btn g" onclick="'+(V.vu?'unit(\''+V.vu+'\')':V.i>=0?'topic('+V.i+')':'home()')+'">← Orqaga</button></div>'}
+ $("#app").innerHTML='<div class="top"><h1>Natija</h1><span class="pill">⭐ '+fmt(ME.sc)+'</span></div><div class="box"><div class="big">'+(all?"🏆":V.ok>=V.Q.length/2?"👏":"💪")+'</div><div class="q" style="text-align:center">'+V.ok+' / '+V.Q.length+' to‘g‘ri</div><p style="text-align:center">Shu sessiyada: <b>'+(V.gain>0?"+":"")+fmt(V.gain)+'</b> ball</p></div><div class="tabs"><button class="btn" onclick="V.vu?vquiz(V.kind,V.vu):quiz(V.kind,V.i)">🔁 Qayta</button><button class="btn g" onclick="'+(V.vu?(isNaN(V.vu)?'lugat()':'unit(\''+V.vu+'\')'):V.i>=0?'topic('+V.i+')':'home()')+'">← Orqaga</button></div>'}
 ["copy","cut","contextmenu","selectstart","dragstart"].forEach(function(e){document.addEventListener(e,function(ev){var x=ev.target&&ev.target.nodeType===3?ev.target.parentElement:ev.target;if(!(x&&x.closest&&x.closest("input")))ev.preventDefault()})});
 try{speechSynthesis.getVoices()}catch(e){}
 login();
