@@ -81,6 +81,7 @@ div.f2{display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed var(--bd);fo
 .rl{padding:5px 0;font-size:14px;border-bottom:1px dashed var(--bd)}.rl:last-child{border:0}.rl b{color:var(--ac)}.spk{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:3px 9px;font-size:16px;margin-left:4px;vertical-align:middle}
 .grp{margin-bottom:30px}
 .gb{margin-bottom:38px}.sm .btn{padding:10px 6px;font-size:13px}.cs{font-weight:800;color:var(--ac)}.fo{color:var(--mu);font-weight:600}
+.mrow{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:12px}.mrow small{color:var(--mu)}.bdg{display:inline-block;background:var(--ac);color:#fff;border-radius:10px;padding:6px 12px;font-weight:700;margin:4px 0 8px}.mt{font-size:20px;font-weight:800;margin:6px 0}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -239,6 +240,131 @@ var GS={
 "Past Perfect Continuous":{g:[["He had been working for two hours before she came.","He hadn’t been working for two hours before she came.","Had he been working for two hours before she came?"],["She was tired because she had been running.","She wasn’t tired because she hadn’t been running.","Was she tired because she had been running?"]],r:["They had been waiting for an hour.","I hadn’t been sleeping before you called.","Had you been working all day?","We had been walking since morning.","He hadn’t been studying for long.","Had it been raining before we went out?"]},
 "Future Perfect Continuous":{g:[["By June he will have been working here for five years.","By June he won’t have been working here for five years.","Will he have been working here for five years by June?"]],r:["She will have been waiting for two hours.","They won’t have been sleeping long.","Will you have been living here for a year by May?","I will have been studying for three hours by noon.","We won’t have been traveling for a week.","Will he have been working here since morning?"]}};
 var ALLW=[].concat(W.L1,W.L2,W.L3,W.L4,W.L5,W.L6);for(var gi=0;gi*20<ALLW.length;gi++)W["G"+(gi+1)]=ALLW.slice(gi*20,gi*20+20);
+var TC={"Present Simple":"PS","Present Continuous":"PC","Present Simple va Present Continuous farqi":["PS","PC"],"Past Simple":"PaS","Going to":"GT","Future Simple":"FS","Past Continuous":"PaC","Present Perfect Simple":"PPS","Future Continuous":"FC","Present Perfect Continuous":"PPC","How long":"HL","Past Perfect Simple":"PaPS","Future Perfect Simple":"FPS","Past Perfect Continuous":"PaPC","Future Perfect Continuous":"FPC"};
+var FQ="\\b(every|usually|always|often|sometimes|never|rarely|seldom|on (mondays|tuesdays|wednesdays|thursdays|fridays|saturdays|sundays)|at (night|noon|weekends))\\b";
+var RQ={"Present Simple":[[FQ,"every, usually, always… bilan"],[null,"tabiat hodisasi yoki fakt"],["(\\d|\\bat\\b|noon|midnight|o.clock)","aniq vaqt bilan"]],
+"Present Continuous":[["\\b(now|at the moment|at present|right now)\\b","now / at the moment bilan"],["\\b(these days|day by day|nowadays|this week|this month)\\b","these days bilan"],["\\b(getting|becoming|being)\\b","getting / becoming bilan"]],
+"Present Simple va Present Continuous farqi":[[FQ,"Present Simple: every, usually… bilan"],["\\b(now|at the moment|at present|right now)\\b","Present Continuous: now bilan"]],
+"Past Simple":[["\\b(yesterday|ago|last|in \\d{4}|\\d{4}|this morning|that day|then)\\b","yesterday / ago / last bilan"],["\\b(and|then|after|before)\\b","ketma-ket ishlar (and, then)"],["\\buse(d)? to\\b","used to bilan"]],
+"Going to":[[null,"reja"]],
+"Future Simple":[[null,"rejasiz qaror"],["\\b(think|believe|expect|sure|probably|perhaps)\\b","think / believe / probably… bilan"]],
+"Past Continuous":[["\\bat\\b","at + vaqt bilan"],["\\b(all|whole)\\b","all / whole + vaqt bilan"],["\\b(when|while|as)\\b","when / while / as bilan"]],
+"Present Perfect Simple":[[null,"natija"],["\\b(just|already|yet|recently|lately)\\b","just / already / yet bilan"],["\\b(first|second|third)\\s+time\\b","first / second / third time bilan"],["\\b(ever|never)\\b","ever / never bilan"]],
+"Future Continuous":[["\\bat\\b","at + vaqt bilan"],["\\b(at this time|next|tomorrow)\\b","at this time / next / tomorrow bilan"]],
+"Present Perfect Continuous":[["\\b(for|since)\\b","for / since bilan"],["\\bbecause\\b","because bilan (alomat → izoh)"]],
+"How long":[["\\b(how long|for|since)\\b","how long / for / since bilan (holat fe’li)"],["\\b(how long|for|since)\\b","how long / for / since bilan (harakat fe’li)"]],
+"Past Perfect Simple":[["\\b(before|by the time|when|after)\\b","before / by the time / when / after bilan"],["\\b(hardly|barely|scarcely|no sooner)\\b","hardly / no sooner bilan",[0]]],
+"Future Perfect Simple":[["\\bby\\b","by + vaqt bilan"]],
+"Past Perfect Continuous":[["\\b(for|by)\\b","for / by bilan"],["\\bbecause\\b","because bilan (alomat → izoh)"]],
+"Future Perfect Continuous":[["\\b(for|by)\\b","for / by bilan"]]};
+var SMP={"Future Simple|1|1":"I don’t think Tom will win the game.","Future Simple|1|2":"Do you think Tom will win the game?","Present Perfect Simple|3|1":"I haven’t ever been to Paris."};
+var HLS=[["She has been ill since Monday.","He hasn’t been busy for a week.","How long has your brother been ill?"],["I have been reading for an hour.","She hasn’t been writing since morning.","How long have you been learning English?"]];
+var IRR3=new Set("been done gone seen eaten written taken given known made had bought brought caught taught thought found told said heard held kept left lost met paid read run sat sent spent stood won worn broken chosen spoken stolen driven ridden risen fallen forgotten begun drunk sung swum flown grown thrown shown drawn torn hidden bitten built cut put set let hit hurt shut cost got felt led meant slept swept understood woken become come sold lent lain laid forgiven shaken sworn blown".split(" "));
+var IRR2=new Set("went saw ate wrote took gave knew made had bought brought caught taught thought found told said heard held kept left lost met paid read ran sat sent spent stood won wore broke chose spoke stole drove rode rose fell forgot began drank sang swam flew grew threw showed drew tore hid bit built cut put set let hit hurt shut cost got felt led meant slept swept understood woke became came sold lent lay laid forgave shook swore blew was were did".split(" "));
+var AMB=["read","put","cut","set","let","hit","hurt","shut","cost","run","come","become"],EDX=["need","feed","speed","seed","bed","red","indeed","hundred","breed","proceed","succeed","exceed","weed","shed","sled","wed","bled","fled"],INGX=["thing","king","ring","bring","spring","sing","wing","string","morning","evening","something","anything","nothing","everything","during","ceiling","sting"];
+var BEP=["am","is","are"],BEPA=["was","were"],HVP=["have","has"],ADV=["always","usually","often","sometimes","never","rarely","seldom","also","just","already","still","really","probably","hardly","barely","scarcely","even","only","ever"];
+function inn(a,x){return a.indexOf(x)>-1}
+function fidx(w,s,f){for(var i=f||0;i<w.length;i++)if(inn(s,w[i]))return i;return -1}
+function isV3(w){return !!w&&(IRR3.has(w)||(/..ed$/.test(w)&&!inn(EDX,w)))}
+function isV2(w){return !!w&&(IRR2.has(w)||(/..ed$/.test(w)&&!inn(EDX,w)))}
+function isIng(w){return !!w&&/...ing$/.test(w)&&!inn(INGX,w)}
+function nxa(w,i){while(i<w.length&&inn(ADV,w[i]))i++;return i}
+function v3ok(w,k){return isV3(w[k])&&!(w[k]=="been"&&isIng(w[k+1]))}
+function agrBe(s,a){if(a=="am")return s=="i";if(s=="i")return a=="was";if(inn(["he","she","it"],s))return a=="is"||a=="was";if(inn(["we","you","they"],s))return a=="are"||a=="were";return true}
+function agrHv(s,a){if(inn(["he","she","it"],s))return a=="has";if(inn(["i","we","you","they"],s))return a=="have";return true}
+function ns(s){return s.toLowerCase().replace(/[’‘`]/g,"'").replace(/won't/g,"will not").replace(/can't/g,"cannot").replace(/n't/g," not").replace(/'ll/g," will").replace(/'m/g," am").replace(/'re/g," are").replace(/'ve/g," have").replace(/[.,?!]/g,"").replace(/\s+/g," ").trim()}
+function nvars(s){var q=/\?\s*$/.test(s.trim()),x=s.toLowerCase().replace(/[’‘`]/g,"'").replace(/won't/g,"will not").replace(/can't/g,"cannot").replace(/shan't/g,"shall not").replace(/n't/g," not").replace(/'ll/g," will").replace(/'m/g," am").replace(/'re/g," are").replace(/'ve/g," have").replace(/'d/g," had"),r=/\b(he|she|it|that|there|who|what|where|how|here)'s\b/g,vs=[x];
+ if(r.test(x))vs=[x.replace(r,"$1 is"),x.replace(r,"$1 has")];
+ return vs.map(function(v){return{q:q,w:v.replace(/[.,!?;:"“”]/g," ").replace(/'s\b/g,"").split(/\s+/).filter(Boolean)}})}
+function chkS(code,f,w,q){
+ if(w.length<3)return "Gap juda qisqa.";
+ if(f==2&&!q)return "So‘roq gap oxirida ‘?’ bo‘lishi kerak.";
+ if(f!=2&&q)return "Bu so‘roq gap emas: ‘?’ ni olib tashlang.";
+ var nt=inn(w,"not");
+ if(f==1&&!nt)return "Inkor gapda ‘not’ (yoki n’t) bo‘lishi kerak.";
+ if(f!=1&&nt)return "Bu inkor gap emas: ‘not’ ni olib tashlang.";
+ var a,k,s=w[0],j=w.join(" ");
+ if(code=="HL"){if(f==2){if(!(w[0]=="how"&&w[1]=="long"&&inn(HVP,w[2])))return "So‘roq: How long + have/has + S + V3 / been + Ving ?";if(!agrHv(w[3],w[2]))return "have/has mosligi noto‘g‘ri.";return w.slice(4).some(function(x,i){return isV3(x)||isIng(x)})?"":"How long + have/has + S dan keyin V3 yoki been + Ving kerak."}
+  var e1=chkS("PPS",f,w,q),e2=chkS("PPC",f,w,q);return e1&&e2?e1:""}
+ if(code=="PS"){
+  var bad=w.filter(function(x){return inn(["will","shall","am","is","are","was","were","had","been"],x)});
+  if(bad.length)return "Present Simple: ‘"+bad[0]+"’ ishlatilmaydi (am/is/are, was/were, will, had emas).";
+  var pw=w.filter(function(x){return isV2(x)&&!inn(AMB,x)&&x!="did"});
+  if(pw.length)return "Fe’l o‘tgan zamonda (‘"+pw[0]+"’). Present Simple’da V1 (s/es) ishlatiladi.";
+  if(/\b(yesterday|ago|last|tomorrow)\b/.test(j))return "Present Simple’da yesterday / ago / last / tomorrow bo‘lmaydi.";
+  if(f==0){var v=w[1];if(inn(ADV,v))v=w[2];
+   if(inn(["do","does","did"],s))return "Darak gap fe’l bilan emas, ega bilan boshlanadi.";
+   if(inn(["i","you","we","they"],s)&&v&&/[^s]s$/.test(v)&&!inn(["is","as","this","his","us","yes","always","sometimes","does"],v))return "I/you/we/they bilan fe’lga -s qo‘shilmaydi (‘"+v+"’).";
+   if(inn(["he","she","it"],s)&&v&&!/s$/.test(v)&&!inn(["can","must","may","might","should","would"],v))return "he/she/it bilan fe’lga -s/-es qo‘shiladi (‘"+v+"’).";return ""}
+  if(f==1){k=w.indexOf("not");a=w[k-1];if(!inn(["do","does"],a))return "Inkor: S + do/does + not + V1.";
+   if((a=="does"&&inn(["i","you","we","they"],s))||(a=="do"&&inn(["he","she","it"],s)))return "do/does ega bilan mos emas (he/she/it → does).";
+   var n1=w[k+1];if(!n1)return "do/does + not dan keyin fe’l kerak.";if(/[^s]s$/.test(n1)&&a=="does")return "does not dan keyin fe’l oddiy shaklda (V1) bo‘ladi.";return ""}
+  if(!inn(["do","does"],w[0]))return "So‘roq: Do/Does + S + V1 ?";
+  if((w[0]=="does"&&inn(["i","you","we","they"],w[1]))||(w[0]=="do"&&inn(["he","she","it"],w[1])))return "do/does ega bilan mos emas.";return ""}
+ if(code=="PC"||code=="PaC"){var A=code=="PC"?BEP:BEPA,nm=code=="PC"?"am/is/are":"was/were";
+  if(w.some(function(x){return inn(code=="PC"?["will","shall","was","were","had","been"]:["will","shall","am","is","are","had","been"],x)}))return (code=="PC"?"Present":"Past")+" Continuous: "+nm+" + Ving ishlating.";
+  if(f==2){if(!inn(A,w[0]))return "So‘roq: "+nm+" + S + Ving ?";if(!agrBe(w[1],w[0]))return "ega bilan "+nm+" mosligi noto‘g‘ri.";return w.slice(2).some(isIng)?"":"Ving (fe’l+ing) kerak."}
+  a=fidx(w,A,1);if(a<1)return "Ega + "+nm+(f==1?" + not":"")+" + Ving.";if(a==1&&!agrBe(s,w[a]))return "ega bilan "+w[a]+" mos emas.";
+  if(f==1){return w[a+1]=="not"&&isIng(w[nxa(w,a+2)])?"":nm+" + not + Ving kerak."}return isIng(w[nxa(w,a+1)])?"":nm+" dan keyin Ving kerak."}
+ if(code=="PPS"||code=="PPC"){
+  if(w.some(function(x){return inn(["will","shall","was","were","had"],x)}))return (code=="PPS"?"Present Perfect Simple":"Present Perfect Continuous")+": have/has ishlating.";
+  var pat=/((first|second|third|\d+(st|nd|rd|th)) time|because)/.test(j);
+  var ck=function(i){i=nxa(w,i);return code=="PPS"?(v3ok(w,i)?"":(w[i]=="been"&&isIng(w[i+1])?"Bu Present Perfect Continuous (been + Ving). Present Perfect Simple: have/has + V3.":"have/has dan keyin V3 (3-shakl) kerak.")):(w[i]=="been"&&isIng(w[i+1])?"":"have/has + been + Ving kerak.")};
+  if(f==2){if(inn(HVP,w[0])){if(!agrHv(w[1],w[0]))return "have/has mosligi noto‘g‘ri.";for(k=2;k<w.length;k++)if(!ck(k))return "";return ck(w.length-1)||ck(2)}
+   if(pat&&inn(BEP,w[0])){a=fidx(w,HVP,1);return a>0?ck(a+1):"Gapda have/has + "+(code=="PPS"?"V3":"been + Ving")+" kerak."}
+   return "So‘roq: Have/Has + S + "+(code=="PPS"?"V3":"been + Ving")+" ?"}
+  a=fidx(w,HVP,1);if(a<1)return "Ega + have/has"+(f==1?" + not":"")+" + "+(code=="PPS"?"V3":"been + Ving")+".";if(a==1&&!agrHv(s,w[a]))return "ega bilan "+w[a]+" mos emas (he/she/it → has).";
+  if(f==1){if(w[a+1]=="not")return ck(a+2);return pat?ck(a+1):"have/has + not + ..."}return ck(a+1)}
+ if(code=="PaS"){
+  if(w.some(function(x){return inn(["will","shall","am","is","are","been"],x)}))return "Past Simple: V2 yoki did + V1 ishlatiladi (will, am/is/are, have/has emas).";
+  var hd=w.indexOf("had");if(hd>-1&&isV3(w[hd+1]))return "Bu Past Perfect (had + V3). Past Simple: V2.";
+  var hv=fidx(w,HVP,0);if(hv>-1&&isV3(w[hv+1]))return "Bu Present Perfect (have/has + V3). Past Simple: V2.";
+  var wi=fidx(BEPA,w,0);if(inn(BEPA,w[wi])&&isIng(w[wi+1]))return "Bu Past Continuous. Past Simple: V2.";
+  if(f==0){var tm=/\b(yesterday|ago|last|then|in \d{4}|used to)\b/.test(j),strict=w.some(function(x){return (isV2(x)&&!inn(AMB,x))}),amb=w.some(function(x){return inn(AMB,x)});
+   return strict||(amb&&tm)||/\buse(d)? to\b/.test(j)?"":"Fe’l o‘tgan zamonda (V2) bo‘lishi kerak: S + V2."}
+  if(f==1){k=w.indexOf("not");a=w[k-1];if(a=="did"){var n2=w[k+1];if(!n2)return "did not dan keyin fe’l kerak.";if(isV2(n2)&&!inn(AMB,n2))return "did not dan keyin fe’l V1 bo‘ladi (V2 emas).";return ""}return inn(BEPA,a)?"":"Inkor: S + did + not + V1."}
+  if(w[0]=="did"){if(w.slice(2).some(function(x){return isV2(x)&&!inn(AMB,x)}))return "Did + S + V1 ? — fe’l V1 bo‘ladi.";return ""}return inn(BEPA,w[0])?"":"So‘roq: Did + S + V1 ?"}
+ if(code=="GT"){
+  if(f==0){var m=/(^| )(am|is|are) going to \w+/.exec(j);return m&&(w[1]!="going"||agrBe(s,w[1]))?"":"Ega + am/is/are + going to + V1."}
+  if(f==1)return /(am|is|are) not going to \w+/.test(j)?"":"Ega + am/is/are + not + going to + V1.";
+  return inn(BEP,w[0])&&/ going to \w+/.test(j)?"":"So‘roq: Am/Is/Are + S + going to + V1 ?"}
+ var FU={FS:0,FC:1,FPS:2,FPC:3};
+ if(code in FU){var n=FU[code],M=["will","shall"];
+  var seq=n==0?[]:n==1?["be",1]:n==2?["have",2]:["have","been",3];
+  if(n==0){var tk=/\b(think|believe|expect)\b/.test(j),wi=w.findIndex(function(x){return inn(M,x)});
+   if(tk&&wi>0&&w[wi+1]&&!isV2(w[wi+1])){if(f==1&&/\b(do|does) not (think|believe|expect)\b/.test(j))return "";if(f==2&&inn(["do","does"],w[0]))return ""}}
+  var okf=function(i){i=nxa(w,i);
+   if(n==0){if(w[i]=="have"&&(isV3(w[i+1])))return "Bu Future Perfect (will have + V3).";if(w[i]=="be"&&isIng(w[i+1]))return "Bu Future Continuous (will be + Ving).";if(isV2(w[i])&&!inn(AMB,w[i]))return "will/shall dan keyin V1 keladi.";return w[i]?"":"will/shall dan keyin fe’l kerak."}
+   if(n==1)return w[i]=="be"&&isIng(w[i+1])?"":"will/shall + be + Ving kerak.";
+   if(n==2)return w[i]=="have"&&v3ok(w,i+1)?"":"will/shall + have + V3 kerak.";
+   return w[i]=="have"&&w[i+1]=="been"&&isIng(w[i+2])?"":"will/shall + have + been + Ving kerak."};
+  if(f==2){if(!inn(M,w[0]))return "So‘roq: Will/Shall + S + ... ?";for(k=2;k<w.length;k++)if(!okf(k))return "";return okf(2)||"Will/Shall + S + ... formulasi."}
+  a=fidx(w,M,1);if(a<1)return "Ega + will/shall"+(f==1?" + not":"")+" + ...";
+  if(f==1)return w[a+1]=="not"?okf(a+2):"will/shall + not + ...";return okf(a+1)}
+ if(code=="PaPS"||code=="PaPC"){
+  if(w.some(function(x){return inn(["will","shall","am","is","are","has","have"],x)}))return "Past Perfect: had + ... ishlating.";
+  var bp=/because/.test(j);
+  var ck2=function(i){i=nxa(w,i);return code=="PaPS"?(v3ok(w,i)?"":(w[i]=="been"&&isIng(w[i+1])?"Bu Past Perfect Continuous. Past Perfect Simple: had + V3.":"had dan keyin V3 kerak.")):(w[i]=="been"&&isIng(w[i+1])?"":"had + been + Ving kerak.")};
+  if(f==2){if(w[0]=="had"){for(k=2;k<w.length;k++)if(!ck2(k))return "";return ck2(w.length-1)||ck2(2)}
+   if(bp&&inn(BEPA,w[0])){a=w.indexOf("had",1);return a>0?ck2(a+1):"Gapda had + ... kerak."}
+   return "So‘roq: Had + S + "+(code=="PaPS"?"V3":"been + Ving")+" ?"}
+  a=w.indexOf("had",1);if(a<1)return "Ega + had"+(f==1?" + not":"")+" + "+(code=="PaPS"?"V3":"been + Ving")+".";
+  if(f==1){if(w[a+1]=="not")return ck2(a+2);return bp?ck2(a+1):"had + not + ..."}return ck2(a+1)}
+ return ""}
+function fml(t,ci,f){if(t.n=="How long")return f==2?t.f[ci]:(f==0?(ci?"S + have/has + been + Ving":"S + have/has + V3"):(ci?"S + have/has + not + been + Ving":"S + have/has + not + V3"));return t.k?t.f[f*2+ci]:t.f[f]}
+function mashqF(i){var t=T[i],G=GS[t.n],id=K(t.n),Q=[],tc=TC[t.n];
+ t.c.forEach(function(c,ci){var rq=(RQ[t.n]||[])[ci]||[null,""];for(var f=0;f<3;f++)Q.push({k:"txt",free:1,code:Array.isArray(tc)?tc[ci]:tc,f:f,rq:rq,title:cshort(t,ci)+(rq[1]?" ("+rq[1]+")":""),a:SMP[t.n+"|"+ci+"|"+f]||(t.n=="How long"?HLS[ci][f]:G.g[ci][f]),fx:fml(t,ci,f),key:K("Y"+id+"_"+ci+f)})});return Q}
+function verify(q,s){var vs=nvars(s),e="";for(var i=0;i<vs.length;i++){e=chkS(q.code,q.f,vs[i].w,vs[i].q);if(!e)break}
+ if(e)return e;if(q.rq[0]&&(!q.rq[2]||inn(q.rq[2],q.f))&&!new RegExp(q.rq[0],"i").test(s))return "Bu holatga mos emas: gapda "+q.rq[1]+" bo‘lishi kerak.";return ""}
+function chkm(){var q=V.Q[V.x],e=$("#ti");if(V.done||!e||!e.value.trim())return;var s=e.value.trim();e.disabled=true;V.used=V.used||{};var k=ns(s),why="",ok=false;
+ if(V.used[k])why="Bu gapni oldin yozgansiz — har gap boshqacha bo‘lishi kerak.";else{V.used[k]=1;why=verify(q,s);ok=!why}
+ q.why=ok?"":why;fin(ok,q.a)}
+function mrst(){quiz("mashq",V.i)}
+function qsM(){var q=V.Q[V.x],t=T[V.i],lock=V.ans<1,last=V.x==V.Q.length-1;
+ $("#app").innerHTML='<div class="top"><button class="btn g" '+(lock?'disabled':'')+' onclick="back()">←</button><h1>✏️ Mashq</h1><span class="pill" id="gp">'+(V.gain>0?"+":"")+fmt(V.gain)+'</span></div><div class="pg"><i style="width:'+Math.round(V.x/V.Q.length*100)+'%"></i></div>'+
+ '<div class="box"><div class="mrow"><div>To‘g‘ri: <b id="mc">'+V.ok+' / '+V.Q.length+'</b><br><small>Bir gapni 2 marta yozsangiz — xato!</small></div><button class="btn g" onclick="mrst()">🔄 Qayta boshlash</button></div>'+
+ '<span class="bdg">'+(V.x+1)+'/'+V.Q.length+' · '+t.n+'</span><div class="mt">'+q.title+'</div><div style="margin:4px 0 10px">'+fm(q.f)+'Shu holatga gap tuzing.</div>'+
+ '<input id="ti" placeholder="Inglizcha yozing" autocomplete="off" autocapitalize="off" spellcheck="false" onkeydown="if(event.key===\'Enter\')chkm()"><div class="tabs" style="margin-top:12px"><button class="btn" id="bt" onclick="chkm()">Tekshirish</button><button class="btn g" id="nb" disabled onclick="nx()">'+(last?"Natija":"Keyingi →")+'</button></div><div id="fb"></div></div>'+(lock?'<p class="lock">🔒 Orqaga qaytish uchun kamida 1 ta savolga javob bering</p>':'');var ti=$("#ti");if(ti)ti.focus()}
 function pos(w){return w[1]?" <small>("+w[1]+")</small>":""}
 /* ====== ELEVENLABS OVOZI: kalitni shu yerga qo‘ying (pastdagi tushuntirishga qarang) ====== */
 var ELEVEN_KEY="",ELEVEN_VOICE="cfWx14ZbaEUT4BjIA5tH",ELEVEN_MODEL="eleven_flash_v2_5";
@@ -340,7 +466,7 @@ function sigQ(i,w){var ok=[],uz="";
  var no=sh(T.filter(function(t){return !t.p&&ok.indexOf(t.n)<0}).map(function(t){return t.n})).slice(0,3);
  return mc("“"+w+"” ("+uz+") — qaysi zamonning signal so‘zi?",ok,[ok[0]].concat(no),"S"+K(T[i].n)+"_"+w)}
 function build(kind,i){var t=i>=0?T[i]:null;
- if(kind=="mashq")return mashqQ(i);
+ if(kind=="mashq")return mashqF(i);
  if(kind=="tartib")return ords(i).slice(0,10);
  if(kind=="signal")return sh(t.s).slice(0,6).map(function(x){return sigQ(i,x[0])});
  if(i>=0)return sh(qpool(i).concat(ords(i).slice(0,3),hasSig(t)?sh(t.s).slice(0,3).map(function(x){return sigQ(i,x[0])}):[])).slice(0,10);
@@ -378,7 +504,7 @@ function quiz(kind,i){V={kind:kind,i:i,Q:build(kind,i),x:0,ans:0,ok:0,gain:0,sel
  window.onbeforeunload=function(e){if(V.ans<1){e.preventDefault();return""}};qs()}
 function back(){if(V.ans<1)return;window.onbeforeunload=null;V.vu?(isNaN(V.vu)?lugat():unit(V.vu)):V.i>=0?topic(V.i):home()}
 function unlock(){var b=document.querySelector(".top .btn");if(b)b.disabled=false;var l=document.querySelector(".lock");if(l)l.remove()}
-function qs(){var q=V.Q[V.x],p=Math.round(V.x/V.Q.length*100),lock=V.ans<1;
+function qs(){if(V.kind=="mashq")return qsM();var q=V.Q[V.x],p=Math.round(V.x/V.Q.length*100),lock=V.ans<1;
  var h='<div class="top"><button class="btn g" '+(lock?'disabled':'')+' onclick="back()">←</button><h1>'+({mashq:"✏️ Mashq",tartib:"🔀 Tartib",signal:"🚦 Signal words",test:"📝 Test",vm:"✏️ So‘z → tarjima",vt:"🔁 Tarjima → so‘z",vy:"⌨️ Yozish",vs:"📝 Test"})[V.kind]+'</h1><span class="pill" id="gp">'+(V.gain>0?"+":"")+fmt(V.gain)+'</span></div><div class="pg"><i style="width:'+p+'%"></i></div><div class="box"><div class="q">'+q.q+'</div>';
  if(q.k=="mc")q.o.forEach(function(o,k){h+='<button class="opt" onclick="pick('+k+')">'+esc(o)+'</button>'});
  else if(q.k=="txt"){h+='<input id="ti" placeholder="Inglizcha so‘z" autocomplete="off" autocapitalize="off" spellcheck="false" onkeydown="if(event.key===\'Enter\')chkt()"><p><button class="btn" onclick="chkt()">Tekshirish</button></p>'}else{V.sel=[];h+='<div class="slot" id="sl"></div><div id="bk">'+q.w.map(function(w,k){return'<button class="w s" data-k="'+k+'" onclick="addw('+k+')">'+esc(w)+'</button>'}).join("")+'</div><p><button class="btn" onclick="chk()">Tekshirish</button></p>'}
@@ -392,9 +518,9 @@ function pick(k){var q=V.Q[V.x];if(V.done)return;var good=q.a.indexOf(q.o[k])>-1
  document.querySelectorAll(".opt").forEach(function(b,n){var g=q.a.indexOf(q.o[n])>-1;if(g)b.classList.add("ok");else if(n==k)b.classList.add("no");b.disabled=true});fin(good,q.a[0])}
 function fin(good,ans){V.done=true;V.ans++;var q=V.Q[V.x],n=ME.att[q.key]||0,d,m;ME.att[q.key]=n+1;
  if(good){V.ok++;ME.c++;d=n==0?1:n==1?0.5:0;m='<p style="color:var(--ok);font-weight:700">✅ To‘g‘ri! '+(d>0?"+"+d+" ball":"0 ball ("+(n+1)+"-urinish)")+'</p>'}
- else{ME.w++;d=-1;m='<p style="color:var(--no);font-weight:700">❌ −1 ball. To‘g‘ri javob: '+esc(ans)+'</p>'}
- ME.sc=Math.max(0,ME.sc+d);V.gain+=d;save();
- $("#fb").innerHTML=m+'<button class="btn" onclick="nx()">'+(V.x==V.Q.length-1?"Natija":"Keyingi →")+'</button>';
+ else{ME.w++;d=-1;m='<p style="color:var(--no);font-weight:700">❌ −1 ball. '+(q.free?'Namuna: ':'To‘g‘ri javob: ')+esc(ans)+'</p>'}
+ ME.sc=Math.max(0,ME.sc+d);V.gain+=d;save();if(q.why)m+='<p><small>'+esc(q.why)+'</small></p>';if(q.fx)m+='<p><small>🧩 Formula: '+q.fx+'</small></p>';
+ if(V.kind=="mashq"){$("#fb").innerHTML=m;$("#nb").disabled=false;$("#bt").disabled=true;var mc2=$("#mc");if(mc2)mc2.textContent=V.ok+" / "+V.Q.length}else $("#fb").innerHTML=m+'<button class="btn" onclick="nx()">'+(V.x==V.Q.length-1?"Natija":"Keyingi →")+'</button>';
  unlock();$("#gp").textContent=(V.gain>0?"+":"")+fmt(V.gain)}
 function nx(){V.done=false;V.x++;if(V.x>=V.Q.length)return res();qs();unlock()}
 function res(){var all=V.ok==V.Q.length;if(V.kind=="test"&&V.i>=0&&V.ok>=Math.ceil(V.Q.length*0.7))ME.att["z_"+K(T[V.i].n)]=Math.min(T[V.i].m,(ME.att["z_"+K(T[V.i].n)]||0)+1);
