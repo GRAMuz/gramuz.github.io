@@ -389,7 +389,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;
 function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
 function fmt(x){return Math.round(x*10)/10}
 async function nkey(n){var b=await crypto.subtle.digest("SHA-1",new TextEncoder().encode(n.toLowerCase().replace(/\s+/g," ").trim()));return[].slice.call(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")}
-var LV=[["Bronza",0,"🥉"],["Silver",10,"🥈"],["Oltin",25,"🥇"],["Platina",45,"💠"],["Kristal",70,"🔷"],["Olmos",100,"💎"],["Master",135,"🎖️"],["Grandmaster",175,"👑"],["Champion",220,"🏆"],["Legenda",270,"🔥"]];
+var LV=[["Beginner",0,"🌱"],["Rookie",10,"🐣"],["Silver",25,"🥈"],["Gold",45,"🥇"],["Platinum",70,"💠"],["Diamond",100,"💎"],["Explorer",125,"🧭"],["Expert",150,"🎓"],["Specialist",175,"🛠️"],["Master",200,"🎖️"],["Grandmaster",350,"👑"],["Elita",450,"🔱"],["Champion",600,"🏆"],["Legend",800,"🔥"],["Immortal",1000,"🌌"]];
 function lvOf(sc){var l=0;for(var i=0;i<LV.length;i++)if(sc>=LV[i][1])l=i;return l}
 function lvl(){var l=lvOf(ME.sc),nx=LV[l+1];return{n:l+1,name:LV[l][0],ic:LV[l][2],pct:nx?Math.round((ME.sc-LV[l][1])/(nx[1]-LV[l][1])*100):100,nx:nx}}
 function stars(i){var m=T[i].m,d=Math.min(m,ME.att["z_"+K(T[i].n)]||0);return"★".repeat(d)+"☆".repeat(m-d)}
@@ -417,7 +417,7 @@ function out(){save(true);auth.signOut()}
 async function lbGet(){var s=await db.collection("players").orderBy("sc","desc").limit(100).get();var L=s.docs.map(function(d){var x=d.data();x.id=d.id;return x});var i=L.findIndex(function(x){return x.id===UID});ME.rank=i>=0?i+1:0;return L}
 function home(){V={};window.onbeforeunload=null;var L=lvl();
  var h='<div class="top"><span class="lgs">'+LOGO+'</span><h1>'+esc(ME.name)+'</h1><span class="pill">⭐ '+fmt(ME.sc)+'</span><span class="pill" id="rk">🏆 #'+(ME.rank||"–")+'</span></div>'+
- '<div class="hero"><small>Daraja '+L.n+' / 10</small><br><b>'+L.ic+' '+L.name+'</b><div class="bar"><i style="width:'+L.pct+'%"></i></div><small>'+(L.nx?fmt(L.nx[1]-ME.sc)+' ball → '+L.nx[2]+' '+L.nx[0]:'Eng yuqori daraja!')+'</small></div>'+
+ '<div class="hero"><small>Daraja '+L.n+' / 15</small><br><b>'+L.ic+' '+L.name+'</b><div class="bar"><i style="width:'+L.pct+'%"></i></div><small>'+(L.nx?fmt(L.nx[1]-ME.sc)+' ball → '+L.nx[2]+' '+L.nx[0]:'Eng yuqori daraja!')+'</small></div>'+
  '<div class="tabs"><button class="btn" onclick="quiz(\'test\',-1)">🎯 Umumiy test</button><button class="btn g" onclick="board()">🏆 Reyting</button></div><button class="btn g" style="width:100%;margin-top:10px" onclick="lex()">📚 4000 Essential English Words 1</button><button class="btn g" style="width:100%;margin-top:10px" onclick="lugat()">📖 Lug‘at</button><div class="grid" style="margin-top:14px">';
  T.forEach(function(t,i){h+='<button class="card" style="animation-delay:'+i*40+'ms" onclick="topic('+i+')"><b>'+t.n+'</b><small>'+t.u+'</small><span class="st">'+stars(i)+'</span></button>'});
  $("#app").innerHTML=h+'</div><p style="text-align:center;margin-top:22px"><button class="btn g" onclick="out()">Chiqish</button></p>';
